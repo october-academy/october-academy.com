@@ -89,10 +89,11 @@ function LegalContentBlock({ block }: { block: LegalBlock }) {
 }
 
 export function LegalDocumentPage({ document }: { document: LegalDocument }) {
+  const base = document.basePath ?? "";
   const alternate =
     document.slug === "terms"
-      ? { href: "/privacy", label: "개인정보처리방침" }
-      : { href: "/terms", label: "이용약관" };
+      ? { href: `${base}/privacy`, label: "개인정보처리방침" }
+      : { href: `${base}/terms`, label: "이용약관" };
 
   return (
     <div className="min-h-screen bg-[#F4F4F4] text-black">
@@ -102,11 +103,11 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
             href="/"
             className="font-mono text-sm font-bold tracking-tight transition-colors hover:text-[#FF6B35] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#FF6B35]"
           >
-            OCTOBER ACADEMY
+            {document.serviceName ?? "OCTOBER ACADEMY"}
           </Link>
           <nav aria-label="법적 고지" className="flex items-center gap-1 border-2 border-black p-1 text-xs font-bold sm:text-sm">
             <Link
-              href="/terms"
+              href={`${base}/terms`}
               aria-current={document.slug === "terms" ? "page" : undefined}
               className={`px-3 py-2 transition-colors focus-visible:outline-3 focus-visible:outline-[#FF6B35] ${
                 document.slug === "terms" ? "bg-black text-white" : "hover:bg-gray-100"
@@ -115,7 +116,7 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
               이용약관
             </Link>
             <Link
-              href="/privacy"
+              href={`${base}/privacy`}
               aria-current={document.slug === "privacy" ? "page" : undefined}
               className={`px-3 py-2 transition-colors focus-visible:outline-3 focus-visible:outline-[#FF6B35] ${
                 document.slug === "privacy" ? "bg-black text-white" : "hover:bg-gray-100"

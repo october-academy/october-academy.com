@@ -24,6 +24,10 @@ export interface LegalSection {
 
 export interface LegalDocument {
   slug: "terms" | "privacy";
+  /** Where this pair of documents lives; the academy's own pair is at the root. */
+  basePath?: string;
+  /** Name shown in the header link back to the service. */
+  serviceName?: string;
   label: string;
   title: string;
   description: string;

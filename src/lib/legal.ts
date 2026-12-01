@@ -22,8 +22,21 @@ export interface LegalSection {
   blocks: LegalBlock[];
 }
 
+export interface LegalNavLink {
+  /** Compared with the document's slug to mark the current page. */
+  slug: string;
+  href: string;
+  label: string;
+}
+
 export interface LegalDocument {
-  slug: "terms" | "privacy";
+  slug: "terms" | "privacy" | "safety" | "support";
+  /** Language of the document and of the page chrome. Defaults to Korean. */
+  locale?: "ko" | "en";
+  /** Links in the header. Defaults to this pair's terms and privacy policy. */
+  navigation?: LegalNavLink[];
+  /** The document the bottom banner points to. Defaults to the other one of the pair. */
+  alternate?: { href: string; label: string };
   /** Where this pair of documents lives; the academy's own pair is at the root. */
   basePath?: string;
   /** Name shown in the header link back to the service. */

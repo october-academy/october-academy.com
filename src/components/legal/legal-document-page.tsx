@@ -1,7 +1,30 @@
 import Link from "next/link";
 
 import { BUSINESS_INFO } from "@/lib/constants";
-import type { LegalBlock, LegalDocument, LegalListItem } from "@/lib/legal";
+import type { LegalBlock, LegalDocument, LegalListItem, LegalNavLink } from "@/lib/legal";
+
+const CHROME = {
+  ko: {
+    nav: "법적 고지",
+    sections: (count: number) => `총 ${count}개 항목`,
+    effective: "시행일",
+    contents: (title: string) => `${title} 목차`,
+    seeAlso: (label: string) => `${label}도 확인해 주세요.`,
+    home: "홈",
+    terms: "이용약관",
+    privacy: "개인정보처리방침",
+  },
+  en: {
+    nav: "Legal",
+    sections: (count: number) => `${count} sections`,
+    effective: "Effective",
+    contents: (title: string) => `${title} contents`,
+    seeAlso: (label: string) => `See also: ${label}.`,
+    home: "Home",
+    terms: "Terms (Korean)",
+    privacy: "Privacy policy (Korean)",
+  },
+} as const;
 
 function LegalList({
   items,
@@ -90,13 +113,20 @@ function LegalContentBlock({ block }: { block: LegalBlock }) {
 
 export function LegalDocumentPage({ document }: { document: LegalDocument }) {
   const base = document.basePath ?? "";
+  const locale = document.locale ?? "ko";
+  const chrome = CHROME[locale];
+  const navigation: LegalNavLink[] = document.navigation ?? [
+    { slug: "terms", href: `${base}/terms`, label: "이용약관" },
+    { slug: "privacy", href: `${base}/privacy`, label: "개인정보처리방침" },
+  ];
   const alternate =
-    document.slug === "terms"
+    document.alternate ??
+    (document.slug === "terms"
       ? { href: `${base}/privacy`, label: "개인정보처리방침" }
-      : { href: `${base}/terms`, label: "이용약관" };
+      : { href: `${base}/terms`, label: "이용약관" });
 
   return (
-    <div className="min-h-screen bg-[#F4F4F4] text-black">
+    <div lang={locale} className="min-h-screen bg-[#F4F4F4] text-black">
       <header className="border-b-3 border-black bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
           <Link
@@ -105,25 +135,19 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
           >
             {document.serviceName ?? "OCTOBER ACADEMY"}
           </Link>
-          <nav aria-label="법적 고지" className="flex items-center gap-1 border-2 border-black p-1 text-xs font-bold sm:text-sm">
-            <Link
-              href={`${base}/terms`}
-              aria-current={document.slug === "terms" ? "page" : undefined}
-              className={`px-3 py-2 transition-colors focus-visible:outline-3 focus-visible:outline-[#FF6B35] ${
-                document.slug === "terms" ? "bg-black text-white" : "hover:bg-gray-100"
-              }`}
-            >
-              이용약관
-            </Link>
-            <Link
-              href={`${base}/privacy`}
-              aria-current={document.slug === "privacy" ? "page" : undefined}
-              className={`px-3 py-2 transition-colors focus-visible:outline-3 focus-visible:outline-[#FF6B35] ${
-                document.slug === "privacy" ? "bg-black text-white" : "hover:bg-gray-100"
-              }`}
-            >
-              개인정보처리방침
-            </Link>
+          <nav aria-label={chrome.nav} className="flex flex-wrap items-center gap-1 border-2 border-black p-1 text-xs font-bold sm:text-sm">
+            {navigation.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={document.slug === link.slug ? "page" : undefined}
+                className={`px-3 py-2 transition-colors focus-visible:outline-3 focus-visible:outline-[#FF6B35] ${
+                  document.slug === link.slug ? "bg-black text-white" : "hover:bg-gray-100"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </header>
@@ -142,11 +166,11 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs">
               <span className="border-2 border-white px-3 py-2 text-white">
-                총 {document.sections.length}개 항목
+                {chrome.sections(document.sections.length)}
               </span>
               {document.effectiveDate && (
                 <span className="border-2 border-[#FF6B35] bg-white px-3 py-2 font-bold text-black">
-                  시행일 {document.effectiveDate}
+                  {chrome.effective} {document.effectiveDate}
                 </span>
               )}
             </div>
@@ -159,7 +183,7 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
               <p className="mb-4 border-b-2 border-black pb-3 font-mono text-xs font-bold tracking-[0.14em]">
                 CONTENTS
               </p>
-              <nav aria-label={`${document.title} 목차`}>
+              <nav aria-label={chrome.contents(document.title)}>
                 <ol className="max-h-[calc(100vh-10rem)] space-y-1 overflow-y-auto pr-2 text-sm">
                   {document.sections.map((section, index) => (
                     <li key={section.id}>
@@ -208,7 +232,7 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 py-8 md:flex-row md:items-center md:px-8">
             <div>
               <p className="font-mono text-xs font-bold tracking-[0.12em]">ANOTHER DOCUMENT</p>
-              <p className="mt-1 text-xl font-black">{alternate.label}도 확인해 주세요.</p>
+              <p className="mt-1 text-xl font-black">{chrome.seeAlso(alternate.label)}</p>
             </div>
             <Link
               href={alternate.href}
@@ -227,9 +251,9 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
             <p className="mt-1 text-xs text-gray-400">{BUSINESS_INFO.copyright}</p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-white hover:underline">홈</Link>
-            <Link href="/terms" className="hover:text-white hover:underline">이용약관</Link>
-            <Link href="/privacy" className="hover:text-white hover:underline">개인정보처리방침</Link>
+            <Link href="/" className="hover:text-white hover:underline">{chrome.home}</Link>
+            <Link href="/terms" className="hover:text-white hover:underline">{chrome.terms}</Link>
+            <Link href="/privacy" className="hover:text-white hover:underline">{chrome.privacy}</Link>
             <a href={`mailto:${BUSINESS_INFO.email}`} className="hover:text-white hover:underline">
               {BUSINESS_INFO.email}
             </a>

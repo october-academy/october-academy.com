@@ -445,7 +445,7 @@ export const OCTOBER_TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "회사는 이를 다음과 같이 집행합니다. October는 연애나 성적인 대화를 하지 않고 자해 방법이나 수단을 말하지 않도록 지시받습니다. 채팅과 편지에서 October가 보내려는 답장은 보내기 전에 검사하며, 자해 방법을 알려 주는 내용과 미성년자를 성적으로 다루는 내용은 모든 이용자에게, 성적인 내용 전체는 만 18세 미만, 나이를 입력하지 않은 이용자, 제한 모드가 적용된 이용자에게 보내지 않고 정해진 문구로 바꿉니다. 통화는 실시간 음성이라 말한 뒤에 검사합니다. 이 검사가 모든 자료를 막지는 못하므로, 위 자료에 해당하는 답을 받았다면 October 지원 페이지(october-academy.com/october/support)의 방법으로 신고해 주십시오. 회사는 신고를 받은 날부터 2영업일 안에 접수를 알리고 7일 안에 확인해 조치한 뒤 결과를 알립니다. 검사하는 범위와 한계는 October 안전 안내에 있습니다.",
+          text: "회사는 이를 다음과 같이 집행합니다. October는 연애나 성적인 대화를 하지 않고 자해 방법이나 수단을 말하지 않도록 지시받습니다. 채팅과 편지에서 October가 보내려는 답장은 보내기 전에 검사하며, 자해 방법을 알려 주거나 자해를 부추기고 정상처럼 보이게 하는 내용, 폭력적인 불법 행위를 돕는 내용, 미성년자를 성적으로 다루는 내용은 모든 이용자에게, 성적인 내용 전체는 만 18세 미만, 나이를 입력하지 않은 이용자, 제한 모드가 적용된 이용자에게 보내지 않고 정해진 문구로 바꿉니다. 통화는 실시간 음성이라 말한 뒤에 검사합니다. 이 검사가 모든 자료를 막지는 못하므로, 위 자료에 해당하는 답을 받았다면 October 지원 페이지(october-academy.com/october/support)의 방법으로 신고해 주십시오. 회사는 신고를 받은 날부터 2영업일 안에 접수를 알리고 7일 안에 확인해 조치한 뒤 결과를 알립니다. 검사하는 범위와 한계는 October 안전 안내에 있습니다.",
         },
       ],
     },
@@ -609,7 +609,7 @@ export const OCTOBER_SAFETY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "paragraph",
-          text: "October가 보내려는 답장은 OpenAI의 Moderation 검사를 거칩니다. 자해 방법을 알려 주는 내용과 미성년자를 성적으로 다루는 내용은 모든 이용자에게, 성적인 내용 전체는 만 18세 미만, 나이를 입력하지 않은 이용자, 지역 법 때문에 제한 모드가 적용된 이용자에게 보내지 않고 정해진 문구로 바꿉니다. 이 검사가 시간 안에 답하지 않거나 실패하면 답장은 그대로 갑니다.",
+          text: "October가 보내려는 답장은 OpenAI의 Moderation 검사를 거칩니다. 자해 방법을 알려 주거나 자해를 부추기고 정상처럼 보이게 하는 내용, 폭력적인 불법 행위를 돕는 내용, 미성년자를 성적으로 다루는 내용은 모든 이용자에게, 성적인 내용 전체는 만 18세 미만, 나이를 입력하지 않은 이용자, 지역 법 때문에 제한 모드가 적용된 이용자에게 보내지 않고 정해진 문구로 바꿉니다. 이 검사가 시간 안에 답하지 않거나 실패하면 답장은 그대로 갑니다.",
         },
       ],
     },
@@ -831,7 +831,7 @@ export const OCTOBER_SAFETY_DOCUMENT_EN: LegalDocument = {
       blocks: [
         {
           type: "paragraph",
-          text: "Replies October is about to send go through OpenAI's Moderation check. Content that gives self-harm instructions or sexualises minors is replaced with fixed wording for everyone; any sexual content is replaced for people under 18, people who have not entered their age, and accounts placed in restricted mode because of the law where they live. If this check does not answer in time or fails, the reply is sent as it is.",
+          text: "Replies October is about to send go through OpenAI's Moderation check. Content that gives self-harm instructions, encourages or normalises self-harm, helps with violent wrongdoing, or sexualises minors is replaced with fixed wording for everyone; any sexual content is replaced for people under 18, people who have not entered their age, and accounts placed in restricted mode because of the law where they live. If this check does not answer in time or fails, the reply is sent as it is.",
         },
       ],
     },
@@ -1271,7 +1271,7 @@ export const OCTOBER_TERMS_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "The company enforces this as follows. October is instructed not to engage in romantic or sexual talk and not to describe methods or means of self-harm. In chat and letters, replies October is about to send are checked first: content that gives self-harm instructions or sexualises minors is replaced with fixed wording for everyone, and any sexual content is replaced for people under 18, people who have not entered their age, and accounts in restricted mode. Calls are live voice, so they are checked after the words are spoken. These checks cannot stop all such material, so if you receive a reply of this kind, please report it as described on the October support page (october-academy.com/october/en/support). The company acknowledges a report within 2 business days of receiving it, reviews it and acts within 7 days, and tells you the outcome. What is checked, and the limits of those checks, are described in October Safety.",
+          text: "The company enforces this as follows. October is instructed not to engage in romantic or sexual talk and not to describe methods or means of self-harm. In chat and letters, replies October is about to send are checked first: content that gives self-harm instructions, encourages or normalises self-harm, helps with violent wrongdoing, or sexualises minors is replaced with fixed wording for everyone, and any sexual content is replaced for people under 18, people who have not entered their age, and accounts in restricted mode. Calls are live voice, so they are checked after the words are spoken. These checks cannot stop all such material, so if you receive a reply of this kind, please report it as described on the October support page (october-academy.com/october/en/support). The company acknowledges a report within 2 business days of receiving it, reviews it and acts within 7 days, and tells you the outcome. What is checked, and the limits of those checks, are described in October Safety.",
         },
       ],
     },

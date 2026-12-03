@@ -195,7 +195,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "통화를 쓰면 음성이 실시간으로 OpenAI에 전송되어 받아쓰기와 답변에 쓰이며, 회사는 녹음 파일을 저장하지 않고 OpenAI에 녹음 저장을 요청하지 않습니다. 통화에서 나눈 말은 받아쓴 글로 대화 기록에 남습니다. 통화 중 기억이 필요 없고 웹에서 찾아봐야 하는 질문을 하면, 그 질문을 받아쓴 글만 웹 검색을 위해 Exa에 보냅니다. 앞뒤 대화, 기억, 계정 식별값, 위치는 보내지 않습니다.",
+          text: "통화를 쓰면 음성이 실시간으로 OpenAI에 전송되어 받아쓰기와 답변에 쓰이며, 회사는 녹음 파일을 저장하지 않고 OpenAI에 녹음 저장을 요청하지 않습니다. 통화에서 나눈 말은 받아쓴 글로 대화 기록에 남습니다. 통화 중 기억이 필요 없고 웹에서 찾아봐야 하는 질문을 하면, 그 질문을 받아쓴 글만 웹 검색을 위해 미국의 Exa에 보냅니다. 앞뒤 대화, 기억, 계정 식별값, 위치는 보내지 않습니다. Exa는 받은 질문을 저장하고 자사 서비스 개선에 쓸 수 있습니다.",
         },
       ],
     },
@@ -272,7 +272,8 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "Exa Labs, Inc.(미국)",
               "통화 중 웹 검색이 필요한 질문을 받아쓴 글(앞뒤 대화, 기억, 계정 식별값, 위치는 보내지 않음)",
               "통화 중 웹 검색과 답변",
-              "업체 정책에 따른 보관 기간",
+              // Exa 기본 요금제(ZDR 없음, 2026-12-03 결정): Exa 약관 1.2(c)와 Exa 개인정보처리방침의 Query Data 항목.
+              "Exa가 받은 질문을 저장하고 자사 서비스 개선에 쓸 수 있음(Exa 정책 기준), 처리는 미국에서 함",
             ],
             [
               "Apple Inc.(미국)",
@@ -1054,7 +1055,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "On a call, the voice is sent live to OpenAI for transcription and answers. The company does not store recordings and does not ask OpenAI to store them. What is said on a call stays in the conversation record as a transcript. When a question on a call needs no memory and has to be looked up on the web, only the transcript of that question is sent to Exa for a web search; earlier and later turns, memories, account identifiers and location are not sent.",
+          text: "On a call, the voice is sent live to OpenAI for transcription and answers. The company does not store recordings and does not ask OpenAI to store them. What is said on a call stays in the conversation record as a transcript. When a question on a call needs no memory and has to be looked up on the web, only the transcript of that question is sent to Exa in the United States for a web search; earlier and later turns, memories, account identifiers and location are not sent. Exa may store the questions it receives and use them to improve its products.",
         },
       ],
     },
@@ -1115,7 +1116,8 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
               "Exa Labs, Inc. (United States)",
               "The transcript of a question on a call that needs a web search (no earlier or later turns, memories, account identifiers or location)",
               "Web search and answers during calls",
-              "The provider's retention period (provider policy)",
+              // Exa's standard plan (no zero data retention, decided 2026-12-03): Exa terms 1.2(c) and the Query Data section of Exa's privacy policy.
+              "Exa may store the questions it receives and use them to improve its products (per Exa policy); processed in the United States",
             ],
             [
               "Apple Inc. (United States)",

@@ -98,6 +98,12 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "회원 탈퇴 시까지",
             ],
             [
+              "App Store 국가가 미국인 계정의 경우, 접속한 IP 주소로 추정한 주(州)와 그 값을 정한 시각. IP 주소 자체는 저장하지 않음",
+              "앱을 쓰면 자동 생성",
+              "주마다 다른 법에 맞게 기능 정하기",
+              "회원 탈퇴 시까지, App Store 국가가 미국이 아니게 되면 즉시 삭제",
+            ],
+            [
               "Apple이 알려 주는 연령 범위(iOS 26 이상에서 기기가 이 값을 알려 주고 이용자가 공유를 허락한 경우에만). 받은 숫자는 저장하지 않고, 범위 양 끝의 연령대, 알려 준 방식(본인 선언, 보호자 선언, 확인됨), 받은 날, 성인 확인 시각과 방식만 남김",
               "선택",
               "나이에 따라 서비스를 제공하는 범위 정하기(연령 확인과 연령에 따른 보호에만 쓰고 다른 목적으로 쓰지 않음)",
@@ -191,7 +197,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "App Store 국가 코드는 앱스토어 계정에 정해진 국가이며 기기의 위치가 아닙니다. 통화를 시작할 때 이용자가 기기에서 권한을 허락한 경우에만 시나 구 수준의 대략 위치와 앞으로 7일 일정의 제목과 시각을 통화에 참고하도록 OpenAI에 보내며, 받은 자료 자체는 회사 서버에 저장하지 않습니다. 채팅에서 날씨를 물으면, 위치 권한을 허락한 경우 그 메시지와 함께 구 이름을 보내 날씨를 찾는 데만 쓰고 저장하지 않습니다. 다만 통화에서 이 내용을 말로 나누면 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있습니다. 회사는 연락처, 사진, 광고 식별자를 수집하지 않으며, 쿠키나 분석 또는 광고를 위한 추적 도구를 쓰지 않습니다. 계정 서버는 요청마다 접속 기록을 남기지 않으며, 대화 내용을 로그에 쓰지 않습니다.",
+          text: "App Store 국가 코드는 앱스토어 계정에 정해진 국가이며 기기의 위치가 아닙니다. 미국 주는 DB-IP의 IP 위치 자료(IP Geolocation by DB-IP, db-ip.com, CC BY 4.0)로 회사 서버 안에서 추정하며, IP 주소를 외부에 보내지 않습니다. 통화를 시작할 때 이용자가 기기에서 권한을 허락한 경우에만 시나 구 수준의 대략 위치와 앞으로 7일 일정의 제목과 시각을 통화에 참고하도록 OpenAI에 보내며, 받은 자료 자체는 회사 서버에 저장하지 않습니다. 채팅에서 날씨를 물으면, 위치 권한을 허락한 경우 그 메시지와 함께 구 이름을 보내 날씨를 찾는 데만 쓰고 저장하지 않습니다. 다만 통화에서 이 내용을 말로 나누면 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있습니다. 회사는 연락처, 사진, 광고 식별자를 수집하지 않으며, 쿠키나 분석 또는 광고를 위한 추적 도구를 쓰지 않습니다. 계정 서버는 요청마다 접속 기록을 남기지 않으며, 대화 내용을 로그에 쓰지 않습니다.",
         },
         {
           type: "paragraph",
@@ -714,6 +720,7 @@ export const OCTOBER_SAFETY_DOCUMENT: LegalDocument = {
             { text: "나이는 이용자가 고른 나이대(이전 버전의 앱에서 출생 연월을 입력했다면 그 값)와, 기기가 알려 주고 이용자가 공유를 허락한 경우 Apple의 연령 범위로 정하며, 둘이 어긋나면 더 어린 쪽으로 봅니다. 고른 나이대는 고른 날부터 해마다 한 살씩 올려 셉니다. 나이 정보가 없는 기존 계정에는 대화 전에 나이대를 고르는 화면을 보여 줍니다." },
             { text: "만 18세 미만과 나이를 입력하지 않은 이용자에게는 AI 고지가 60분마다 나오고, October는 연애나 성적인 대화는 물론 그런 관계를 암시하는 말도 하지 않으며 쉬어 가기를 권하도록 지시받습니다. 보내려는 답장에 성적인 내용이 있으면 바꿉니다." },
             { text: "App Store 국가가 미국이나 브라질이거나 아직 알 수 없는 이 이용자들에게는 October가 먼저 연락하지 않습니다. 그 밖의 지역에서는 이용자의 설정을 따릅니다. 법 때문에 꺼진 설정은 앱에 잠긴 상태와 그 사유로 보입니다." },
+            { text: "이 이용자들에게는 모든 지역에서 그 지역 시각으로 0시부터 6시까지 알림을 보내지 않고, 그 사이에 보낼 알림은 6시에 보냅니다. 이용자가 그 시간에 받도록 정한 알림도 마찬가지입니다." },
             { text: "보호자가 Apple을 통해 앱 이용 동의를 거두었다고 Apple이 회사에 알리면, 회사는 그 계정의 이용을 막고 나이 정보를 지웁니다." },
           ],
         },
@@ -936,6 +943,7 @@ export const OCTOBER_SAFETY_DOCUMENT_EN: LegalDocument = {
             { text: "Age comes from the age band you choose (or the birth month entered in an earlier version of the app) and, if your device provides it and you agree to share it, the age range Apple provides. When they disagree, the younger reading is used. A chosen band counts up one year on each anniversary of the day it was chosen. Existing accounts without age information are asked to choose an age band before chatting." },
             { text: "For people under 18 and people who have not entered their age, the AI notice comes every 60 minutes, and October is instructed not to engage in romantic or sexual talk or hint at such a relationship, and to suggest taking breaks. Replies with sexual content are replaced." },
             { text: "If their App Store country is the United States or Brazil, or is not known yet, October does not reach out to them first. Elsewhere it follows their own setting. A setting turned off by law shows in the app as locked, with the reason." },
+            { text: "In every region, these users get no notifications from midnight to 6 am local time; anything due in that time is sent at 6 am, including notifications they set for those hours." },
             { text: "If Apple tells the company that a parent or guardian withdrew consent for the app through Apple, the company blocks that account and erases its age information." },
           ],
         },
@@ -1049,6 +1057,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             ["Name, pronouns, first letter", "Name required, the rest optional", "Addressing the user and fitting conversations to them", "Until the account is deleted, or until the user erases it"],
             ["The age band the user chooses (13 or younger, 14 to 15, 16 to 17, 18 or older) and when it was chosen; for accounts that entered a birth year and month (the day is not collected) in an earlier version of the app, that value", "Required unless the user shares the age range Apple provides", "Deciding what the service offers by age (refusing sign-up under 14, protecting minors)", "Until the account is deleted"],
             ["App Store country code and when it was received", "Sent automatically when the app is used", "Setting features to fit local law and choosing crisis contacts", "Until the account is deleted"],
+            ["For accounts whose App Store country is the United States, the state estimated from the IP address the app connects from, and when it was set. The IP address itself is not stored", "Generated automatically when the app is used", "Setting features to fit each state's law", "Until the account is deleted, or at once when the App Store country is no longer the United States"],
             [
               "The age range Apple provides (iOS 26 or later, only if the device provides it and the user agrees to share it). The number received is not stored; only the ends of the range, how it was given (self-declared, declared by a guardian, verified), the date received, and when and how adulthood was confirmed are kept",
               "Optional",
@@ -1093,7 +1102,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "The App Store country code is the country set on the App Store account, not the device's location. When a call starts, and only if the user has allowed access on the device, an approximate location at city or district level and the titles and times of calendar events for the next seven days are sent to OpenAI for the call to take into account. The data itself is not stored on the company's servers. When a chat message asks about the weather and location access is allowed, the district name is sent with that message, used only to look up the weather, and not stored. If the location or events come up in what is said on the call, they can remain in a saved call's conversation and in memories made from it. The company does not collect contacts, photos or advertising identifiers, and uses no cookies or tracking tools for analytics or advertising. The account server does not log each request and does not write conversation text to logs.",
+          text: "The App Store country code is the country set on the App Store account, not the device's location. The US state is estimated on the company's servers from DB-IP's IP location data (IP Geolocation by DB-IP, db-ip.com, CC BY 4.0), and the IP address is not sent anywhere. When a call starts, and only if the user has allowed access on the device, an approximate location at city or district level and the titles and times of calendar events for the next seven days are sent to OpenAI for the call to take into account. The data itself is not stored on the company's servers. When a chat message asks about the weather and location access is allowed, the district name is sent with that message, used only to look up the weather, and not stored. If the location or events come up in what is said on the call, they can remain in a saved call's conversation and in memories made from it. The company does not collect contacts, photos or advertising identifiers, and uses no cookies or tracking tools for analytics or advertising. The account server does not log each request and does not write conversation text to logs.",
         },
         {
           type: "paragraph",

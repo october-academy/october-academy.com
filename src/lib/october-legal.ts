@@ -254,12 +254,6 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "회원 탈퇴 시까지, 또는 이용자가 지울 때까지",
             ],
             [
-              "Exa Labs, Inc.(미국)",
-              "통화에서 공개된 정보를 찾을 때 계정 서버가 고른 검색어(이용자 식별값, 나이, 지역은 보내지 않음)",
-              "웹 검색 결과로 통화 답변 보완",
-              "업체 정책에 따른 보관 기간",
-            ],
-            [
               "OpenRouter, Inc.(미국)와 OpenRouter가 요청마다 연결하는 AI 모델 제공사(DeepSeek 모델과 Perplexity 임베딩 모델을 운영하는 업체, 미국, 중국 등)",
               "대화와 편지 내용, 그와 관련된 기억과 백문백답 답변",
               "답장 생성, 기억 정리, 검색용 벡터 계산",
@@ -1141,7 +1135,6 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             ["Railway Corporation (servers: Singapore)", "Items in Article 1 (only while processing), a command log (internal identifiers, command type and time, setting values, no conversation text)", "Running the account server, keeping a command log for database recovery", "Items being processed are deleted after processing; the command log is kept until the service ends"],
             ["Resend, Inc. (United States)", "Email address, sign-in code", "Sending sign-in code emails", "The provider's sending log retention period (provider policy)"],
             ["Turbopuffer, Inc. (servers: Singapore)", "Original text of chat, letter and call transcript messages (including what October said), the passages memories are drawn from and their search vectors", "Searching memories and keeping the original text memories rest on", "Until the account is deleted, or until the user erases it"],
-            ["Exa Labs, Inc. (United States)", "The search query the account server picks when a call looks up public information (no account identifier, age or region)", "Adding web search results to call answers", "The provider's retention period (provider policy)"],
             [
               "OpenRouter, Inc. (United States) and the AI model providers OpenRouter connects each request to (companies running the DeepSeek models and the Perplexity embedding model; United States, China and others)",
               "Conversation and letter text, related memories and answers to the 100 questions",

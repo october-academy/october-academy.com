@@ -316,7 +316,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
           rows: [
             [
               "나이와 지역에 따른 이용 범위",
-              "이용자가 고른 나이대나 출생 연월, Apple의 연령 범위, App Store 국가 코드, 보호자 동의 철회 알림",
+              "이용자가 고른 나이대나 출생 연월, Apple의 연령 범위, App Store 국가 코드, App Store 국가가 미국이면 IP 주소로 추정한 주, 보호자 동의 철회 알림",
               "만 14세 미만 가입 거절, 미성년자와 나이를 알 수 없는 이용자에게 먼저 보내는 연락과 알림 시간 제한, AI 고지 주기, 기억 범위 같은 보호 설정",
             ],
             [
@@ -1198,7 +1198,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
           caption: "Automated decisions and the information they use",
           headers: ["Decision", "Information used", "Result"],
           rows: [
-            ["What the service offers by age and region", "The age band chosen or birth month entered, the age range Apple provides, the App Store country code, guardian consent withdrawal notices from Apple", "Refusing sign-up under 14; for minors and users whose age is unknown, limits on contact October starts and on notification hours, how often the AI notice appears, how much is remembered and other protections"],
+            ["What the service offers by age and region", "The age band chosen or birth month entered, the age range Apple provides, the App Store country code, the state estimated from the IP address when the App Store country is the United States, guardian consent withdrawal notices from Apple", "Refusing sign-up under 14; for minors and users whose age is unknown, limits on contact October starts and on notification hours, how often the AI notice appears, how much is remembered and other protections"],
             ["Spotting crisis signals and replacing replies", "Text of chats and letters, self-discovery answers, call transcripts, and replies October is about to send", "When a risk of suicide or self-harm is seen, a card with crisis contacts is added and October does not reach out about that message; a reply that must not be sent is replaced before it is sent"],
             ["Organising and choosing memories", "Text of chats and letters, call transcripts, memories already kept", "Choosing what to remember from a conversation and which memories a reply or call draws on"],
           ],

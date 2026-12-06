@@ -86,8 +86,8 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "회원 탈퇴 시까지, 또는 이용자가 지울 때까지",
             ],
             [
-              "출생 연도와 달(날짜는 받지 않음)",
-              "필수",
+              "이용자가 고른 나이대(13세 이하, 14~15세, 16~17세, 18세 이상 중 하나)와 고른 날. 이전 버전의 앱에서 출생 연도와 달(날짜는 받지 않음)을 입력한 계정은 그 값",
+              "Apple의 연령 범위를 공유하지 않으면 필수",
               "나이에 따라 서비스를 제공하는 범위 정하기(만 14세 미만 가입 거절, 미성년자 보호)",
               "회원 탈퇴 시까지",
             ],
@@ -152,7 +152,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "기한 없이 보관하며 회원 탈퇴 뒤에도 남음",
             ],
             [
-              "나이 정정 기록(정정 이유, 고치기 전후의 출생 연월, 처리한 운영자)",
+              "나이 정정 기록(정정 이유, 고치기 전후의 나이대나 출생 연월, 처리한 운영자)",
               "이용자가 나이 정정을 요청할 때",
               "나이 정정 처리와 그 기록",
               "회원 탈퇴 시까지",
@@ -164,7 +164,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "회원 탈퇴 시까지",
             ],
             [
-              "시나 구 수준의 대략 위치(동, 도로, 번지는 받지 않음), 오늘 일정의 제목과 시각",
+              "시나 구 수준의 대략 위치(동, 도로, 번지는 받지 않음), 앞으로 7일 일정의 제목과 시각",
               "선택(이용자가 기기에서 위치나 캘린더 권한을 허락한 경우에만)",
               "통화에서 이용자의 상황을 참고하기",
               "받은 자료 자체는 회사 서버에 저장하지 않음(그 통화 동안만 처리). 다만 통화에서 이 내용을 말로 나누면, 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있음",
@@ -179,7 +179,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "출생 연월은 이용자가 직접 입력한 값으로, 나이에 따라 서비스를 제공하는 범위를 정하는 데 씁니다. 앱의 온보딩에서 생일을 고르면 그 연도와 달로 출생 연월을 고칠 수 있으며, 이때는 기록된 출생 연월보다 어려지는 쪽으로만 바뀝니다. Apple에서 받은 연령 범위는 받은 숫자 그대로 저장하지 않고 위 표의 항목만 남기며, 연령 확인과 연령에 따른 보호에만 쓰고 다른 목적으로 쓰지 않습니다. 앱이 함께 보내는 앱 빌드 번호와 Apple 연령 기능 대상 여부는 저장하지 않습니다.",
+          text: "회사는 가입할 때 생년월일이나 출생 연월을 묻지 않습니다. 나이대는 이용자가 가입할 때나 나이를 묻는 화면에서 직접 고른 값으로, 나이에 따라 서비스를 제공하는 범위를 정하는 데 쓰며, 고른 나이대의 가장 어린 나이에서 고른 날부터 지난 햇수만큼 나이를 올려 셉니다. 이전 버전의 앱에서 출생 연월을 입력한 계정은 그 값으로 나이를 셉니다. Apple에서 받은 연령 범위는 받은 숫자 그대로 저장하지 않고 위 표의 항목만 남기며, 연령 확인과 연령에 따른 보호에만 쓰고 다른 목적으로 쓰지 않습니다. 앱이 함께 보내는 앱 빌드 번호와 Apple 연령 기능 대상 여부는 저장하지 않습니다.",
         },
         {
           type: "paragraph",
@@ -191,7 +191,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "App Store 국가 코드는 앱스토어 계정에 정해진 국가이며 기기의 위치가 아닙니다. 통화를 시작할 때 이용자가 기기에서 권한을 허락한 경우에만 시나 구 수준의 대략 위치와 오늘 일정의 제목과 시각을 통화에 참고하도록 OpenAI에 보내며, 받은 자료 자체는 회사 서버에 저장하지 않습니다. 다만 통화에서 이 내용을 말로 나누면 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있습니다. 회사는 연락처, 사진, 광고 식별자를 수집하지 않으며, 쿠키나 분석 또는 광고를 위한 추적 도구를 쓰지 않습니다. 계정 서버는 요청마다 접속 기록을 남기지 않으며, 대화 내용을 로그에 쓰지 않습니다.",
+          text: "App Store 국가 코드는 앱스토어 계정에 정해진 국가이며 기기의 위치가 아닙니다. 통화를 시작할 때 이용자가 기기에서 권한을 허락한 경우에만 시나 구 수준의 대략 위치와 앞으로 7일 일정의 제목과 시각을 통화에 참고하도록 OpenAI에 보내며, 받은 자료 자체는 회사 서버에 저장하지 않습니다. 다만 통화에서 이 내용을 말로 나누면 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있습니다. 회사는 연락처, 사진, 광고 식별자를 수집하지 않으며, 쿠키나 분석 또는 광고를 위한 추적 도구를 쓰지 않습니다. 계정 서버는 요청마다 접속 기록을 남기지 않으며, 대화 내용을 로그에 쓰지 않습니다.",
         },
         {
           type: "paragraph",
@@ -211,7 +211,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
             { text: "이용자가 알림을 켤 때 iOS가 발급하는 푸시 알림 토큰" },
             { text: "앱이 App Store에서 읽어 보내는 국가 코드와 거래 식별값, 그리고 기기가 알려 주고 이용자가 공유를 허락한 경우 Apple의 연령 범위" },
             { text: "Apple이 회사에 보내는 보호자 동의 철회 알림" },
-            { text: "통화를 시작할 때 앱이 보내는 기기 시간대와, 이용자가 권한을 허락한 경우 기기에서 읽은 시나 구 수준 위치와 오늘 일정" },
+            { text: "통화를 시작할 때 앱이 보내는 기기 시간대와, 이용자가 권한을 허락한 경우 기기에서 읽은 시나 구 수준 위치와 앞으로 7일 일정" },
           ],
         },
       ],
@@ -248,6 +248,18 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "발송 기록 보관 기간(업체 정책)",
             ],
             [
+              "Turbopuffer, Inc.(서버: 싱가포르)",
+              "대화와 편지 메시지의 원문, 기억의 근거가 된 구간과 그 검색용 벡터",
+              "기억 검색과 기억의 근거 원문 보관",
+              "회원 탈퇴 시까지, 또는 이용자가 지울 때까지",
+            ],
+            [
+              "Exa Labs, Inc.(미국)",
+              "통화에서 공개된 정보를 찾을 때 계정 서버가 고른 검색어(이용자 식별값, 나이, 지역은 보내지 않음)",
+              "웹 검색 결과로 통화 답변 보완",
+              "업체 정책에 따른 보관 기간",
+            ],
+            [
               "OpenRouter, Inc.(미국)와 OpenRouter가 요청마다 연결하는 AI 모델 제공사(DeepSeek 모델과 Perplexity 임베딩 모델을 운영하는 업체, 미국, 중국 등)",
               "대화와 편지 내용, 그와 관련된 기억과 백문백답 답변",
               "답장 생성, 기억 정리, 검색용 벡터 계산",
@@ -255,7 +267,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
             ],
             [
               "OpenAI, L.L.C.(미국)",
-              "음성 통화의 음성과 받아쓴 글, 통화에 참고하는 기억, 권한을 허락한 경우 시나 구 수준 위치와 오늘 일정의 제목과 시각(통화를 쓸 때만)",
+              "음성 통화의 음성과 받아쓴 글, 통화에 참고하는 기억, 권한을 허락한 경우 시나 구 수준 위치와 앞으로 7일 일정의 제목과 시각(통화를 쓸 때만)",
               "받아쓰기와 음성 답변",
               "남용 방지를 위해 최대 30일 보관한 뒤 삭제(법이 더 긴 보관을 요구하면 그 기간), 모델 학습에 쓰지 않음",
             ],
@@ -290,6 +302,42 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
       ],
     },
     {
+      id: "october-privacy-article-3-2",
+      title: "제3조의2 (자동화된 결정)",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "회사는 아래 일을 사람이 하나하나 검토하지 않고 컴퓨터 프로그램과 AI 모델로 정합니다. 이 결정은 이용자가 쓸 수 있는 기능과 받는 답장에 영향을 줄 수 있습니다.",
+        },
+        {
+          type: "table",
+          caption: "자동화된 결정과 쓰는 정보",
+          headers: ["결정", "쓰는 정보", "결과"],
+          rows: [
+            [
+              "나이와 지역에 따른 이용 범위",
+              "이용자가 고른 나이대나 출생 연월, Apple의 연령 범위, App Store 국가 코드, 보호자 동의 철회 알림",
+              "만 14세 미만 가입 거절, 미성년자와 나이를 알 수 없는 이용자에게 먼저 보내는 연락과 알림 시간 제한, AI 고지 주기, 기억 범위 같은 보호 설정",
+            ],
+            [
+              "위기 신호 감지와 답장 교체",
+              "대화와 편지, 자기탐구 답, 통화 받아쓰기의 글, October가 보내려는 답장의 글",
+              "자살이나 자해 위험이 보이면 상담 연락처 카드를 붙이고 그 메시지로 먼저 연락하지 않음, 보낼 수 없는 답장은 보내기 전에 바꿈",
+            ],
+            [
+              "기억 정리와 고르기",
+              "대화와 편지, 통화 받아쓰기의 글, 이미 저장한 기억",
+              "대화에서 기억할 내용을 골라 저장하고, 답장과 통화에 쓸 기억을 고름",
+            ],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "회사는 이 결정으로 이용자에게 광고를 고르거나 신용, 고용, 보험 같은 다른 결정을 하지 않습니다. 이용자는 아래 제7조의 연락처로 어떤 결정이 어떤 기준으로 내려졌는지 설명을 요구하고, 사람이 다시 검토하도록 요청하거나 그 결정을 거부할 수 있습니다. 나이에 따른 결정은 나이 정정으로 바로잡을 수 있고, 기억은 설정에서 보고 지우거나 기억 저장을 끌 수 있습니다. 다만 만 14세 미만 가입 거절과 위기 신호에 대한 보호는 이용자의 안전과 법을 지키기 위한 것이어서 거부하면 서비스를 이용할 수 없거나 보호가 그대로 적용될 수 있습니다.",
+        },
+      ],
+    },
+    {
       id: "october-privacy-article-4",
       title: "제4조 (보유 기간과 파기)",
       blocks: [
@@ -297,7 +345,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
           type: "ordered-list",
           items: [
             {
-              text: "이용자가 앱의 설정에서 계정을 삭제하면 회사는 계정과 대화, 기억, 백문백답, 알림 정보, 출생 연월과 연령 정보, 고지와 동의 기록, 나이 정정 기록을 지체 없이 지우고, 로그인 계정을 지우며, Apple로 가입했다면 Apple 로그인 권한을 해제합니다. 같은 기기의 앱에 남은 기록도 함께 지웁니다.",
+              text: "이용자가 앱의 설정에서 계정을 삭제하면 회사는 계정과 대화, 기억, 백문백답, 알림 정보, 나이대나 출생 연월과 연령 정보, 고지와 동의 기록, 나이 정정 기록을 지체 없이 지우고, 로그인 계정을 지우며, Apple로 가입했다면 Apple 로그인 권한을 해제합니다. 같은 기기의 앱에 남은 기록도 함께 지웁니다.",
             },
             {
               text: "삭제한 계정이 다시 쓰이지 않도록 내부 식별값과 삭제 표시, 설정 변경 이력, 사용한 초대 코드의 사용 시각을 남기며, 데이터베이스 복구용 명령 기록도 남습니다. 여기에는 이메일, 이름, 대화 내용이 들어 있지 않습니다.",
@@ -325,10 +373,10 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         {
           type: "ordered-list",
           items: [
-            { text: "이용자는 앱의 설정에서 기억을 보고 지우고, 기록을 내보내고, 계정을 삭제할 수 있습니다. 내보낸 기록에는 출생 연월과 연령 정보, 고지와 동의 기록, 나이 정정의 이유와 전후 출생 연월이 함께 들어갑니다." },
-            { text: "출생 연월을 잘못 입력했다면 아래 연락처로 정정을 요청할 수 있습니다. 회사는 확인한 뒤 고치고 그 기록을 남깁니다." },
+            { text: "이용자는 앱의 설정에서 기억을 보고 지우고, 기록을 내보내고, 계정을 삭제할 수 있습니다. 내보낸 기록에는 나이대나 출생 연월과 연령 정보, 고지와 동의 기록, 나이 정정의 이유와 전후 값이 함께 들어갑니다." },
+            { text: "나이를 잘못 골랐거나 입력했다면 아래 연락처로 정정을 요청할 수 있습니다. 회사는 확인한 뒤 고치고 그 기록을 남깁니다." },
             { text: "그 밖에 개인정보의 열람, 정정, 삭제, 처리 정지를 원하면 아래 연락처로 요청할 수 있으며, 회사는 지체 없이 조치합니다. 법정대리인이나 위임받은 사람을 통해서도 요청할 수 있으며, 이때는 위임장을 함께 보내야 합니다." },
-            { text: "서비스는 만 14세 이상을 위한 것이며, 회사는 가입할 때 입력받은 출생 연월로 만 14세 이상인지 확인하고, 만 14세 미만이면 October 서비스 계정을 만들지 않습니다. 이때 이미 만든 로그인 계정은 제4조의 초대 코드를 입력하지 않은 로그인 계정과 같이 정리합니다. 회사는 만 14세 미만 아동의 개인정보를 알고 수집하지 않으며, 만 14세 미만이 가입한 사실을 알게 되면 그 계정의 이용을 바로 막고, 확인한 뒤 계정과 대화, 기억을 지웁니다. 법정대리인은 아래 연락처로 삭제를 요청할 수 있습니다." },
+            { text: "서비스는 만 14세 이상을 위한 것이며, 회사는 가입할 때 이용자가 고른 나이대나 Apple의 연령 범위로 만 14세 이상인지 확인하고, 만 14세 미만이면 October 서비스 계정을 만들지 않습니다. 이때 이미 만든 로그인 계정은 제4조의 초대 코드를 입력하지 않은 로그인 계정과 같이 정리합니다. 회사는 만 14세 미만 아동의 개인정보를 알고 수집하지 않으며, 만 14세 미만이 가입한 사실을 알게 되면 그 계정의 이용을 바로 막고, 확인한 뒤 계정과 대화, 기억을 지웁니다. 법정대리인은 아래 연락처로 삭제를 요청할 수 있습니다." },
           ],
         },
       ],
@@ -418,7 +466,7 @@ export const OCTOBER_TERMS_DOCUMENT: LegalDocument = {
         {
           type: "ordered-list",
           items: [
-            { text: "이용자는 Apple, Google, 이메일 중 하나로 가입하고 초대 코드를 입력해 서비스를 시작합니다. 가입할 때 출생 연도와 달을 입력해야 하며, 만 14세 미만은 가입할 수 없습니다. 만 14세 미만이면 October 서비스 계정이 만들어지지 않고 초대 코드도 쓰이지 않습니다. 이미 만든 로그인 계정은 개인정보처리방침 제4조에 따라 정리됩니다. 사실과 다르게 입력한 것이 밝혀지면 회사는 계정을 해지하고 그 기록을 지울 수 있습니다. 잘못 입력했다면 회사에 정정을 요청할 수 있습니다." },
+            { text: "이용자는 Apple, Google, 이메일 중 하나로 가입하고 초대 코드를 입력해 서비스를 시작합니다. 가입할 때 나이대를 고르거나 Apple의 연령 범위를 공유해야 하며, 만 14세 미만은 가입할 수 없습니다. 만 14세 미만이면 October 서비스 계정이 만들어지지 않고 초대 코드도 쓰이지 않습니다. 이미 만든 로그인 계정은 개인정보처리방침 제4조에 따라 정리됩니다. 사실과 다르게 입력한 것이 밝혀지면 회사는 계정을 해지하고 그 기록을 지울 수 있습니다. 잘못 입력했다면 회사에 정정을 요청할 수 있습니다." },
             { text: "회사는 이용자의 나이와 App Store 국가에 따라 그 지역의 법이 정한 범위로 일부 기능을 제한합니다. 제한된 설정은 앱에 잠긴 상태와 그 사유로 보입니다. 만 14세 이상 18세 미만 이용자와 나이를 아직 입력하지 않은 이용자에게는 AI 고지가 더 자주 나오고, October는 연애나 성적인 대화는 물론 그런 관계를 암시하는 말도 하지 않도록 지시받습니다. App Store 국가가 미국이나 브라질이거나 아직 알 수 없는 이 이용자들에게는 October가 먼저 연락하지 않습니다. 자세한 내용은 October 안전 안내(october-academy.com/october/safety)에 있습니다." },
             { text: "2027년 1월 1일 0시(협정 세계시)부터 App Store 국가가 미국이나 브라질인 계정 가운데 만 18세 미만인 이용자, 나이를 입력하지 않은 이용자, Apple이 성인으로 확인하지 않은 이용자에게 제한 모드를 적용합니다. 제한 모드에서는 October가 먼저 연락하지 않고 통화에서 리마인더를 받지 않습니다. 답장과 통화에는 최근 대화에서 나온 기억, 이용자가 October에게 부탁한 말투와 답하는 방식, 자기탐구(백문백답) 답만 쓰고, 그보다 오래된 대화에서 나온 기억은 쓰지 않습니다. October는 친구나 연인 같은 관계를 맺으려 하지 않고, 감정을 지어내 호소하거나 더 자주 오라고 하지 않으며, 곁에 있는 사람과도 이야기해 보도록 권하고, 연애나 성적인 대화는 물론 그런 관계를 암시하는 말도 하지 않도록 지시받습니다. 보내려는 답장에 성적인 내용이 있으면 바꿉니다. 이 설정은 앱에 잠긴 상태와 그 사유로 보이며, 저장된 기억과 이용자가 정한 설정은 지워지지 않습니다. 미국에서 이용자가 사는 주를 확인할 수 있게 되면 성인 이용자에게 적용하는 범위를 줄입니다. 제한 모드의 AI 고지 주기는 October 안전 안내(october-academy.com/october/safety)에 있습니다." },
             { text: "보호자가 Apple을 통해 앱 이용 동의를 거두었다고 Apple이 회사에 알리면, 회사는 같은 App Store 거래 식별값을 보낸 계정의 이용을 막고 그 계정의 나이 정보를 지웁니다." },
@@ -668,8 +716,8 @@ export const OCTOBER_SAFETY_DOCUMENT: LegalDocument = {
         {
           type: "unordered-list",
           items: [
-            { text: "만 14세 미만은 가입할 수 없습니다. 가입할 때 출생 연도와 달을 받고, 만 14세 미만이면 October 서비스 계정을 만들지 않습니다. 가입한 뒤 만 14세 미만으로 확인된 계정은 이용을 바로 막아 채팅, 편지, 통화를 쓸 수 없게 하고, 확인한 뒤 계정과 대화, 기억을 지웁니다." },
-            { text: "나이는 이용자가 입력한 출생 연월과, 기기가 알려 주고 이용자가 공유를 허락한 경우 Apple의 연령 범위로 정하며, 둘이 어긋나면 더 어린 쪽으로 봅니다. 날짜를 받지 않으므로 생일이 있는 달의 다음 달 1일에 나이가 바뀝니다. 출생 연월을 입력하지 않은 기존 계정에는 대화 전에 입력 화면을 보여 줍니다." },
+            { text: "만 14세 미만은 가입할 수 없습니다. 가입할 때 나이대를 고르게 하고(생년월일은 묻지 않음), 만 14세 미만이면 October 서비스 계정을 만들지 않습니다. 가입한 뒤 만 14세 미만으로 확인된 계정은 이용을 바로 막아 채팅, 편지, 통화를 쓸 수 없게 하고, 확인한 뒤 계정과 대화, 기억을 지웁니다." },
+            { text: "나이는 이용자가 고른 나이대(이전 버전의 앱에서 출생 연월을 입력했다면 그 값)와, 기기가 알려 주고 이용자가 공유를 허락한 경우 Apple의 연령 범위로 정하며, 둘이 어긋나면 더 어린 쪽으로 봅니다. 고른 나이대는 고른 날부터 해마다 한 살씩 올려 셉니다. 나이 정보가 없는 기존 계정에는 대화 전에 나이대를 고르는 화면을 보여 줍니다." },
             { text: "만 18세 미만과 나이를 입력하지 않은 이용자에게는 AI 고지가 60분마다 나오고, October는 연애나 성적인 대화는 물론 그런 관계를 암시하는 말도 하지 않으며 쉬어 가기를 권하도록 지시받습니다. 보내려는 답장에 성적인 내용이 있으면 바꿉니다." },
             { text: "App Store 국가가 미국이나 브라질이거나 아직 알 수 없는 이 이용자들에게는 October가 먼저 연락하지 않습니다. 그 밖의 지역에서는 이용자의 설정을 따릅니다. 법 때문에 꺼진 설정은 앱에 잠긴 상태와 그 사유로 보입니다." },
             { text: "보호자가 Apple을 통해 앱 이용 동의를 거두었다고 Apple이 회사에 알리면, 회사는 그 계정의 이용을 막고 나이 정보를 지웁니다." },
@@ -890,8 +938,8 @@ export const OCTOBER_SAFETY_DOCUMENT_EN: LegalDocument = {
         {
           type: "unordered-list",
           items: [
-            { text: "You must be 14 or older. Sign-up asks for your birth year and month and does not create an October service account for anyone under 14. An account found to be under 14 after sign-up is blocked at once from chat, letters and calls, and after a check the account, its conversations and its memories are erased." },
-            { text: "Age comes from the birth month you enter and, if your device provides it and you agree to share it, the age range Apple provides. When they disagree, the younger reading is used. As the day is not collected, your age changes on the first day of the month after your birthday month. Existing accounts without a birth month are asked for it before chatting." },
+            { text: "You must be 14 or older. Sign-up asks you to choose an age band (no date of birth is asked) and does not create an October service account for anyone under 14. An account found to be under 14 after sign-up is blocked at once from chat, letters and calls, and after a check the account, its conversations and its memories are erased." },
+            { text: "Age comes from the age band you choose (or the birth month entered in an earlier version of the app) and, if your device provides it and you agree to share it, the age range Apple provides. When they disagree, the younger reading is used. A chosen band counts up one year on each anniversary of the day it was chosen. Existing accounts without age information are asked to choose an age band before chatting." },
             { text: "For people under 18 and people who have not entered their age, the AI notice comes every 60 minutes, and October is instructed not to engage in romantic or sexual talk or hint at such a relationship, and to suggest taking breaks. Replies with sexual content are replaced." },
             { text: "If their App Store country is the United States or Brazil, or is not known yet, October does not reach out to them first. Elsewhere it follows their own setting. A setting turned off by law shows in the app as locked, with the reason." },
             { text: "If Apple tells the company that a parent or guardian withdrew consent for the app through Apple, the company blocks that account and erases its age information." },
@@ -1005,7 +1053,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             ["Email address", "Required", "Sign-up and sign-in (sending a sign-in code), identifying the user, answering questions", "Until the account is deleted"],
             ["Apple or Google account identifier, the name Apple provides", "Required when signing up with Apple or Google", "Sign-in, pre-filling the name step, revoking Sign in with Apple on account deletion", "Until the account is deleted"],
             ["Name, pronouns, birthday, first letter", "Name required, the rest optional", "Addressing the user and fitting conversations to them", "Until the account is deleted, or until the user erases it"],
-            ["Birth year and month (the day is not collected)", "Required", "Deciding what the service offers by age (refusing sign-up under 14, protecting minors)", "Until the account is deleted"],
+            ["The age band the user chooses (13 or younger, 14 to 15, 16 to 17, 18 or older) and when it was chosen; for accounts that entered a birth year and month (the day is not collected) in an earlier version of the app, that value", "Required unless the user shares the age range Apple provides", "Deciding what the service offers by age (refusing sign-up under 14, protecting minors)", "Until the account is deleted"],
             ["App Store country code and when it was received", "Sent automatically when the app is used", "Setting features to fit local law and choosing crisis contacts", "Until the account is deleted"],
             [
               "The age range Apple provides (iOS 26 or later, only if the device provides it and the user agrees to share it). The number received is not stored; only the ends of the range, how it was given (self-declared, declared by a guardian, verified), the date received, and when and how adulthood was confirmed are kept",
@@ -1026,10 +1074,10 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
               "Blocking an account whose guardian withdrew consent through Apple, and any account that later reports the same transaction identifier",
               "Kept with no time limit, including after the account is deleted",
             ],
-            ["Age correction records (reason, birth month before and after, the operator who handled it)", "When the user asks for an age correction", "Handling and recording the correction", "Until the account is deleted"],
+            ["Age correction records (reason, age band or birth month before and after, the operator who handled it)", "When the user asks for an age correction", "Handling and recording the correction", "Until the account is deleted"],
             ["Times an invite code was used or entered wrongly, call start records and time zone", "Created by using the service", "Preventing invite code abuse, connecting calls", "Until the account is deleted"],
             [
-              "Approximate location at city or district level (no neighbourhood, street or number), titles and times of today's calendar events",
+              "Approximate location at city or district level (no neighbourhood, street or number), titles and times of calendar events for the next seven days",
               "Optional (only if the user allows location or calendar access on the device)",
               "Taking the user's situation into account on a call",
               "The data itself is not stored on the company's servers (handled only during that call). If it comes up in what is said on the call, it can remain in a saved call's conversation and in memories made from it",
@@ -1039,7 +1087,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "The birth month is entered by the user and is used to decide what the service offers by age. Choosing a birthday during the app's onboarding can change the birth month to that year and month, but only towards a younger age than the one recorded. The age range received from Apple is not stored as received; only the items in the table are kept, and they are used only for age checks and age-based protection, and for nothing else. The app build number and Apple age-feature eligibility the app sends with it are not stored.",
+          text: "The company does not ask for a date of birth or a birth month at sign-up. The age band is chosen by the user at sign-up or on the screen that asks for an age, and is used to decide what the service offers by age; the age counts up from the youngest age in the chosen band by the full years since it was chosen. Accounts that entered a birth month in an earlier version of the app are aged from that value. The age range received from Apple is not stored as received; only the items in the table are kept, and they are used only for age checks and age-based protection, and for nothing else. The app build number and Apple age-feature eligibility the app sends with it are not stored.",
         },
         {
           type: "paragraph",
@@ -1051,7 +1099,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "The App Store country code is the country set on the App Store account, not the device's location. When a call starts, and only if the user has allowed access on the device, an approximate location at city or district level and the titles and times of today's calendar events are sent to OpenAI for the call to take into account. The data itself is not stored on the company's servers, but if it comes up in what is said on the call, it can remain in a saved call's conversation and in memories made from it. The company does not collect contacts, photos or advertising identifiers, and uses no cookies or tracking tools for analytics or advertising. The account server does not log each request and does not write conversation text to logs.",
+          text: "The App Store country code is the country set on the App Store account, not the device's location. When a call starts, and only if the user has allowed access on the device, an approximate location at city or district level and the titles and times of calendar events for the next seven days are sent to OpenAI for the call to take into account. The data itself is not stored on the company's servers, but if it comes up in what is said on the call, it can remain in a saved call's conversation and in memories made from it. The company does not collect contacts, photos or advertising identifiers, and uses no cookies or tracking tools for analytics or advertising. The account server does not log each request and does not write conversation text to logs.",
         },
         {
           type: "paragraph",
@@ -1071,7 +1119,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             { text: "The push notification token iOS issues when the user turns on notifications" },
             { text: "The country code and transaction identifier the app reads from the App Store, and, if the device provides it and the user agrees to share it, the age range Apple provides" },
             { text: "Guardian consent withdrawal notices Apple sends to the company" },
-            { text: "The device time zone the app sends when a call starts and, if the user has allowed access, the city or district level location and today's calendar events read on the device" },
+            { text: "The device time zone the app sends when a call starts and, if the user has allowed access, the city or district level location and calendar events for the next seven days read on the device" },
           ],
         },
       ],
@@ -1092,6 +1140,8 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             ["Supabase, Inc. (servers: Singapore)", "Email, sign-in information, all account and conversation records in Article 1", "Sign-in, database storage", "Until the account is deleted"],
             ["Railway Corporation (servers: Singapore)", "Items in Article 1 (only while processing), a command log (internal identifiers, command type and time, setting values, no conversation text)", "Running the account server, keeping a command log for database recovery", "Items being processed are deleted after processing; the command log is kept until the service ends"],
             ["Resend, Inc. (United States)", "Email address, sign-in code", "Sending sign-in code emails", "The provider's sending log retention period (provider policy)"],
+            ["Turbopuffer, Inc. (servers: Singapore)", "Original text of chat and letter messages, the passages memories are drawn from and their search vectors", "Searching memories and keeping the original text memories rest on", "Until the account is deleted, or until the user erases it"],
+            ["Exa Labs, Inc. (United States)", "The search query the account server picks when a call looks up public information (no account identifier, age or region)", "Adding web search results to call answers", "The provider's retention period (provider policy)"],
             [
               "OpenRouter, Inc. (United States) and the AI model providers OpenRouter connects each request to (companies running the DeepSeek models and the Perplexity embedding model; United States, China and others)",
               "Conversation and letter text, related memories and answers to the 100 questions",
@@ -1100,7 +1150,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             ],
             [
               "OpenAI, L.L.C. (United States)",
-              "Call voice and transcripts, memories the call draws on, and, if the user allowed access, city or district level location and the titles and times of today's calendar events (only when calls are used)",
+              "Call voice and transcripts, memories the call draws on, and, if the user allowed access, city or district level location and the titles and times of calendar events for the next seven days (only when calls are used)",
               "Transcription and spoken answers",
               "Kept up to 30 days to prevent abuse, then deleted (longer if the law requires), not used to train models",
             ],
@@ -1134,13 +1184,37 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
       ],
     },
     {
+      id: "october-privacy-article-3-2",
+      title: "Article 3-2 (Automated decisions)",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The company makes the decisions below with computer programs and AI models, without a person reviewing each one. They can affect which features a user can use and the replies the user gets.",
+        },
+        {
+          type: "table",
+          caption: "Automated decisions and the information they use",
+          headers: ["Decision", "Information used", "Result"],
+          rows: [
+            ["What the service offers by age and region", "The age band chosen or birth month entered, the age range Apple provides, the App Store country code, guardian consent withdrawal notices from Apple", "Refusing sign-up under 14; for minors and users whose age is unknown, limits on contact October starts and on notification hours, how often the AI notice appears, how much is remembered and other protections"],
+            ["Spotting crisis signals and replacing replies", "Text of chats and letters, self-discovery answers, call transcripts, and replies October is about to send", "When a risk of suicide or self-harm is seen, a card with crisis contacts is added and October does not reach out about that message; a reply that must not be sent is replaced before it is sent"],
+            ["Organising and choosing memories", "Text of chats and letters, call transcripts, memories already kept", "Choosing what to remember from a conversation and which memories a reply or call draws on"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "The company does not use these decisions to pick advertising or to make other decisions such as credit, employment or insurance. At the contact in Article 7, a user can ask for an explanation of a decision and the criteria behind it, ask for a person to review it, or object to it. A decision by age can be put right with an age correction, and memories can be viewed, erased or switched off in the settings. Refusing sign-up under 14 and protections around crisis signals exist for users' safety and to follow the law, so objecting to them may mean the service cannot be used or the protection still applies.",
+        },
+      ],
+    },
+    {
       id: "october-privacy-article-4",
       title: "Article 4 (Retention and destruction)",
       blocks: [
         {
           type: "ordered-list",
           items: [
-            { text: "When a user deletes the account in the app's settings, the company erases without delay the account, conversations, memories, 100-question answers, notification information, birth month and age information, notice and consent records and age correction records, deletes the sign-in account, and, for accounts made with Apple, revokes Sign in with Apple. Records left in the app on the same device are erased too." },
+            { text: "When a user deletes the account in the app's settings, the company erases without delay the account, conversations, memories, 100-question answers, notification information, age band or birth month and age information, notice and consent records and age correction records, deletes the sign-in account, and, for accounts made with Apple, revokes Sign in with Apple. Records left in the app on the same device are erased too." },
             { text: "So that a deleted account is not reused, an internal identifier and a deletion mark, the history of setting changes and the time each used invite code was used are kept, and the command log for database recovery remains. These hold no email, name or conversation text." },
             { text: "A sign-in account that never entered an invite code is deleted at the weekly cleanup after 14 days, leaving a deletion mark in the same way." },
             { text: "The crisis counts in Article 1 have no user identifier and remain after deletion. The guardian consent withdrawal notices in Article 1 have no October account identifier but do hold an App Store transaction identifier; they remain after deletion and also apply to a new account made with the same Apple account." },
@@ -1157,10 +1231,10 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         {
           type: "ordered-list",
           items: [
-            { text: "Users can view and erase memories, export records and delete the account in the app's settings. An export also contains the birth month and age information, notice and consent records, and the reason and before-and-after birth months of any age correction." },
-            { text: "A user who entered the wrong birth month can ask for a correction at the contact below. The company checks it, corrects it and keeps a record." },
+            { text: "Users can view and erase memories, export records and delete the account in the app's settings. An export also contains the age band or birth month and age information, notice and consent records, and the reason and before-and-after values of any age correction." },
+            { text: "A user who chose or entered the wrong age can ask for a correction at the contact below. The company checks it, corrects it and keeps a record." },
             { text: "For any other access, correction, deletion or suspension of processing, write to the contact below and the company will act without delay. A legal representative or an authorised person can also ask, with a letter of authorisation." },
-            { text: "The service is for people 14 and older. The company checks the birth month entered at sign-up and does not create an October service account for anyone under 14; a sign-in account already made is cleaned up like the sign-in accounts without an invite code in Article 4. The company does not knowingly collect personal information of children under 14. If it learns that someone under 14 has an account, it blocks the account at once and, after a check, erases the account, conversations and memories. A legal representative can ask for deletion at the contact below." },
+            { text: "The service is for people 14 and older. The company checks the age band chosen at sign-up or the age range Apple provides and does not create an October service account for anyone under 14; a sign-in account already made is cleaned up like the sign-in accounts without an invite code in Article 4. The company does not knowingly collect personal information of children under 14. If it learns that someone under 14 has an account, it blocks the account at once and, after a check, erases the account, conversations and memories. A legal representative can ask for deletion at the contact below." },
           ],
         },
       ],
@@ -1252,7 +1326,7 @@ export const OCTOBER_TERMS_DOCUMENT_EN: LegalDocument = {
         {
           type: "ordered-list",
           items: [
-            { text: "Users sign up with Apple, Google or email and enter an invite code to start. Sign-up asks for birth year and month, and people under 14 cannot sign up. For someone under 14, no October service account is created and the invite code is not used. A sign-in account already made is cleaned up under Article 4 of the privacy policy. If what was entered turns out to be false, the company may end the account and erase its records. A user who entered something wrong can ask the company to correct it." },
+            { text: "Users sign up with Apple, Google or email and enter an invite code to start. Sign-up asks the user to choose an age band or share the age range Apple provides, and people under 14 cannot sign up. For someone under 14, no October service account is created and the invite code is not used. A sign-in account already made is cleaned up under Article 4 of the privacy policy. If what was entered turns out to be false, the company may end the account and erase its records. A user who entered something wrong can ask the company to correct it." },
             { text: "The company limits some features to what the law of the user's region allows, based on the user's age and App Store country. A limited setting shows in the app as locked, with the reason. For users aged 14 to 17 and users who have not entered their age yet, the AI notice comes more often, and October is instructed not to engage in romantic or sexual talk or hint at such a relationship. If the App Store country of these users is the United States or Brazil, or is not known yet, October does not reach out to them first. Details are in October Safety (october-academy.com/october/en/safety)." },
             { text: "From 00:00 UTC on January 1, 2027, restricted mode applies to accounts whose App Store country is the United States or Brazil and whose user is under 18, has not entered their age, or has not been confirmed as an adult by Apple. In restricted mode October does not reach out first and does not take reminders on calls. In replies and calls it uses only memories from recent conversations, how the user asked October to speak and respond, and the user's self-discovery (100 questions) answers; it does not use memories from older conversations. October is instructed not to try to form a relationship like a friend or a partner, not to appeal with made-up feelings or urge the user to come back more often, to suggest also talking with the people around them, and not to engage in romantic or sexual talk or hint at such a relationship. Sexual content in a reply it is about to send is replaced. These settings show in the app as locked, with the reason; saved memories and the user's own settings are not erased. Once the company can tell which US state a user lives in, it will narrow the range of adult users this applies to. How often the AI notice comes in restricted mode is in October Safety (october-academy.com/october/en/safety)." },
             { text: "If Apple tells the company that a guardian withdrew consent for the app through Apple, the company blocks every account that reported the same App Store transaction identifier and erases that account's age information." },

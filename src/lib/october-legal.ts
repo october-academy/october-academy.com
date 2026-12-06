@@ -80,7 +80,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
               "회원 탈퇴 시까지",
             ],
             [
-              "이름, 대명사, 생일, 첫 편지",
+              "이름, 대명사, 첫 편지",
               "이름은 필수, 나머지는 선택",
               "서비스 안에서 이용자를 부르고 대화를 이용자에게 맞추기",
               "회원 탈퇴 시까지, 또는 이용자가 지울 때까지",
@@ -166,7 +166,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
             [
               "시나 구 수준의 대략 위치(동, 도로, 번지는 받지 않음), 앞으로 7일 일정의 제목과 시각",
               "선택(이용자가 기기에서 위치나 캘린더 권한을 허락한 경우에만)",
-              "통화에서 이용자의 상황을 참고하기",
+              "통화에서 이용자의 상황을 참고하기, 채팅의 날씨 질문에 답하기",
               "받은 자료 자체는 회사 서버에 저장하지 않음(그 통화 동안만 처리). 다만 통화에서 이 내용을 말로 나누면, 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있음",
             ],
             [
@@ -191,7 +191,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "App Store 국가 코드는 앱스토어 계정에 정해진 국가이며 기기의 위치가 아닙니다. 통화를 시작할 때 이용자가 기기에서 권한을 허락한 경우에만 시나 구 수준의 대략 위치와 앞으로 7일 일정의 제목과 시각을 통화에 참고하도록 OpenAI에 보내며, 받은 자료 자체는 회사 서버에 저장하지 않습니다. 다만 통화에서 이 내용을 말로 나누면 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있습니다. 회사는 연락처, 사진, 광고 식별자를 수집하지 않으며, 쿠키나 분석 또는 광고를 위한 추적 도구를 쓰지 않습니다. 계정 서버는 요청마다 접속 기록을 남기지 않으며, 대화 내용을 로그에 쓰지 않습니다.",
+          text: "App Store 국가 코드는 앱스토어 계정에 정해진 국가이며 기기의 위치가 아닙니다. 통화를 시작할 때 이용자가 기기에서 권한을 허락한 경우에만 시나 구 수준의 대략 위치와 앞으로 7일 일정의 제목과 시각을 통화에 참고하도록 OpenAI에 보내며, 받은 자료 자체는 회사 서버에 저장하지 않습니다. 채팅에서 날씨를 물으면, 위치 권한을 허락한 경우 그 메시지와 함께 구 이름을 보내 날씨를 찾는 데만 쓰고 저장하지 않습니다. 다만 통화에서 이 내용을 말로 나누면 저장한 통화의 대화와 그 대화에서 만든 기억에 남을 수 있습니다. 회사는 연락처, 사진, 광고 식별자를 수집하지 않으며, 쿠키나 분석 또는 광고를 위한 추적 도구를 쓰지 않습니다. 계정 서버는 요청마다 접속 기록을 남기지 않으며, 대화 내용을 로그에 쓰지 않습니다.",
         },
         {
           type: "paragraph",
@@ -211,7 +211,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
             { text: "이용자가 알림을 켤 때 iOS가 발급하는 푸시 알림 토큰" },
             { text: "앱이 App Store에서 읽어 보내는 국가 코드와 거래 식별값, 그리고 기기가 알려 주고 이용자가 공유를 허락한 경우 Apple의 연령 범위" },
             { text: "Apple이 회사에 보내는 보호자 동의 철회 알림" },
-            { text: "통화를 시작할 때 앱이 보내는 기기 시간대와, 이용자가 권한을 허락한 경우 기기에서 읽은 시나 구 수준 위치와 앞으로 7일 일정" },
+            { text: "통화를 시작할 때 앱이 보내는 기기 시간대와, 이용자가 권한을 허락한 경우 기기에서 읽은 시나 구 수준 위치와 앞으로 7일 일정, 그리고 채팅 메시지와 함께 보내는 구 이름" },
           ],
         },
       ],
@@ -249,7 +249,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
             ],
             [
               "Turbopuffer, Inc.(서버: 싱가포르)",
-              "대화와 편지 메시지의 원문, 기억의 근거가 된 구간과 그 검색용 벡터",
+              "대화, 편지, 통화 받아쓰기 메시지의 원문(October가 한 말 포함), 기억의 근거가 된 구간과 그 검색용 벡터",
               "기억 검색과 기억의 근거 원문 보관",
               "회원 탈퇴 시까지, 또는 이용자가 지울 때까지",
             ],
@@ -1052,7 +1052,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
           rows: [
             ["Email address", "Required", "Sign-up and sign-in (sending a sign-in code), identifying the user, answering questions", "Until the account is deleted"],
             ["Apple or Google account identifier, the name Apple provides", "Required when signing up with Apple or Google", "Sign-in, pre-filling the name step, revoking Sign in with Apple on account deletion", "Until the account is deleted"],
-            ["Name, pronouns, birthday, first letter", "Name required, the rest optional", "Addressing the user and fitting conversations to them", "Until the account is deleted, or until the user erases it"],
+            ["Name, pronouns, first letter", "Name required, the rest optional", "Addressing the user and fitting conversations to them", "Until the account is deleted, or until the user erases it"],
             ["The age band the user chooses (13 or younger, 14 to 15, 16 to 17, 18 or older) and when it was chosen; for accounts that entered a birth year and month (the day is not collected) in an earlier version of the app, that value", "Required unless the user shares the age range Apple provides", "Deciding what the service offers by age (refusing sign-up under 14, protecting minors)", "Until the account is deleted"],
             ["App Store country code and when it was received", "Sent automatically when the app is used", "Setting features to fit local law and choosing crisis contacts", "Until the account is deleted"],
             [
@@ -1079,7 +1079,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             [
               "Approximate location at city or district level (no neighbourhood, street or number), titles and times of calendar events for the next seven days",
               "Optional (only if the user allows location or calendar access on the device)",
-              "Taking the user's situation into account on a call",
+              "Taking the user's situation into account on a call, answering weather questions in chat",
               "The data itself is not stored on the company's servers (handled only during that call). If it comes up in what is said on the call, it can remain in a saved call's conversation and in memories made from it",
             ],
             ["IP address and device information the sign-in server records", "Created automatically", "Sign-in security, preventing misuse", "The sign-in provider's log retention period (provider policy)"],
@@ -1099,7 +1099,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "The App Store country code is the country set on the App Store account, not the device's location. When a call starts, and only if the user has allowed access on the device, an approximate location at city or district level and the titles and times of calendar events for the next seven days are sent to OpenAI for the call to take into account. The data itself is not stored on the company's servers, but if it comes up in what is said on the call, it can remain in a saved call's conversation and in memories made from it. The company does not collect contacts, photos or advertising identifiers, and uses no cookies or tracking tools for analytics or advertising. The account server does not log each request and does not write conversation text to logs.",
+          text: "The App Store country code is the country set on the App Store account, not the device's location. When a call starts, and only if the user has allowed access on the device, an approximate location at city or district level and the titles and times of calendar events for the next seven days are sent to OpenAI for the call to take into account. The data itself is not stored on the company's servers. When a chat message asks about the weather and location access is allowed, the district name is sent with that message, used only to look up the weather, and not stored. If the location or events come up in what is said on the call, they can remain in a saved call's conversation and in memories made from it. The company does not collect contacts, photos or advertising identifiers, and uses no cookies or tracking tools for analytics or advertising. The account server does not log each request and does not write conversation text to logs.",
         },
         {
           type: "paragraph",
@@ -1119,7 +1119,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             { text: "The push notification token iOS issues when the user turns on notifications" },
             { text: "The country code and transaction identifier the app reads from the App Store, and, if the device provides it and the user agrees to share it, the age range Apple provides" },
             { text: "Guardian consent withdrawal notices Apple sends to the company" },
-            { text: "The device time zone the app sends when a call starts and, if the user has allowed access, the city or district level location and calendar events for the next seven days read on the device" },
+            { text: "The device time zone the app sends when a call starts and, if the user has allowed access, the city or district level location and calendar events for the next seven days read on the device, and the district name sent with chat messages" },
           ],
         },
       ],
@@ -1140,7 +1140,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
             ["Supabase, Inc. (servers: Singapore)", "Email, sign-in information, all account and conversation records in Article 1", "Sign-in, database storage", "Until the account is deleted"],
             ["Railway Corporation (servers: Singapore)", "Items in Article 1 (only while processing), a command log (internal identifiers, command type and time, setting values, no conversation text)", "Running the account server, keeping a command log for database recovery", "Items being processed are deleted after processing; the command log is kept until the service ends"],
             ["Resend, Inc. (United States)", "Email address, sign-in code", "Sending sign-in code emails", "The provider's sending log retention period (provider policy)"],
-            ["Turbopuffer, Inc. (servers: Singapore)", "Original text of chat and letter messages, the passages memories are drawn from and their search vectors", "Searching memories and keeping the original text memories rest on", "Until the account is deleted, or until the user erases it"],
+            ["Turbopuffer, Inc. (servers: Singapore)", "Original text of chat, letter and call transcript messages (including what October said), the passages memories are drawn from and their search vectors", "Searching memories and keeping the original text memories rest on", "Until the account is deleted, or until the user erases it"],
             ["Exa Labs, Inc. (United States)", "The search query the account server picks when a call looks up public information (no account identifier, age or region)", "Adding web search results to call answers", "The provider's retention period (provider policy)"],
             [
               "OpenRouter, Inc. (United States) and the AI model providers OpenRouter connects each request to (companies running the DeepSeek models and the Perplexity embedding model; United States, China and others)",

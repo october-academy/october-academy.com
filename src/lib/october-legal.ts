@@ -327,7 +327,7 @@ export const OCTOBER_PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "회사는 이 결정으로 이용자에게 광고를 고르거나 신용, 고용, 보험 같은 다른 결정을 하지 않습니다. 이용자는 아래 제7조의 연락처로 어떤 결정이 어떤 기준으로 내려졌는지 설명을 요구하고, 사람이 다시 검토하도록 요청하거나 그 결정을 거부할 수 있습니다. 나이에 따른 결정은 나이 정정으로 바로잡을 수 있고, 기억은 설정에서 보고 지우거나 기억 저장을 끌 수 있습니다. 다만 만 14세 미만 가입 거절과 위기 신호에 대한 보호는 이용자의 안전과 법을 지키기 위한 것이어서 거부하면 서비스를 이용할 수 없거나 보호가 그대로 적용될 수 있습니다.",
+          text: "회사는 이 결정으로 광고를 고르거나 신용, 고용, 보험 같은 다른 결정을 하지 않습니다. 이용자는 아래 제7조의 연락처로 어떤 결정이 어떤 기준으로 내려졌는지 설명을 요구할 수 있고, 회사는 「개인정보 보호법」 제37조의2나 그 밖의 법령이 정한 경우에 그 법령이 정한 범위에서 거부나 재검토 요청에 따른 조치를 합니다. 나이에 따른 결정은 앱의 나이 정정으로 바로잡을 수 있고, 기억은 설정에서 보고 지우거나 기억 저장을 끌 수 있습니다. 만 14세 미만 가입 거절과 위기 신호에 대한 보호는 법을 지키고 이용자의 안전을 위한 것이어서 거부하더라도 그대로 적용됩니다.",
         },
       ],
     },
@@ -1196,7 +1196,7 @@ export const OCTOBER_PRIVACY_DOCUMENT_EN: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "The company does not use these decisions to pick advertising or to make other decisions such as credit, employment or insurance. At the contact in Article 7, a user can ask for an explanation of a decision and the criteria behind it, ask for a person to review it, or object to it. A decision by age can be put right with an age correction, and memories can be viewed, erased or switched off in the settings. Refusing sign-up under 14 and protections around crisis signals exist for users' safety and to follow the law, so objecting to them may mean the service cannot be used or the protection still applies.",
+          text: "The company does not use these decisions to pick advertising or to make other decisions such as credit, employment or insurance. At the contact in Article 7, a user can ask for an explanation of a decision and the criteria behind it. Where Article 37-2 of the Personal Information Protection Act or another applicable law gives a right to object to a decision or to have it reviewed, the company acts on that request to the extent the law requires. A decision by age can be put right with an age correction in the app, and memories can be viewed, erased or switched off in the settings. Refusing sign-up under 14 and protections around crisis signals exist to follow the law and for users' safety, so they still apply after an objection.",
         },
       ],
     },

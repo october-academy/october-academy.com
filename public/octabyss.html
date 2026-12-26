@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://octabyss.com/"><link rel="icon" href="/octabyss/assets/icon.png" type="image/png"><link rel="preload" href="/octabyss/fonts/body.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/octabyss/base.css"><script type="module" src="/octabyss/shared.js"></script>
+<title>옥타비스, 내 이야기를 기억하는 AI 친구, 예띠</title>
+<meta name="theme-color" content="#041630">
+<meta name="description" content="산책길엔 말로, 잠들기 전엔 글로. AI 친구 예띠와 어제 하던 이야기를 이어 가세요.">
+<link rel="stylesheet" href="/octabyss/dive/dive.css"><link rel="stylesheet" href="/octabyss/abyss/abyss.css">
+<script type="module" src="/octabyss/abyss/abyss.js"></script>
+<style>.bottom .operator{flex-basis:100%;order:5;margin:0;font-size:12px;line-height:1.6;color:#a9c6d6}.bottom .operator a{color:inherit;text-decoration:underline;text-underline-offset:2px}@media(min-width:661px){.bottom{flex-wrap:wrap;row-gap:12px}}</style></head>
+<body>
+<a class="skip" href="#talk">대화 예시로 건너뛰기</a>
+<header class="mast">
+ <div class="top"><a class="logo" href="#top" aria-label="Octabyss 처음으로"><span aria-hidden="true">octabyss</span></a>
+  <nav class="menu" aria-label="둘러보기">
+   <a href="#talk">대화 체험</a><a href="#memory">이어지는 기억</a><a href="#app">앱 화면</a>
+   <div class="utility"><button type="button" class="tog ambient" aria-label="바닷소리 켜기" title="바닷소리 켜기" data-audio><svg aria-hidden="true" class="i i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-5v16l-5-5H4zM16 10l5 5m0-5-5 5"/></svg><svg aria-hidden="true" class="i i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3l5-5v16l-5-5H3zM15 8q3 4 0 8m3-11q6 7 0 14"/></svg></button><audio preload="none" loop src="/octabyss/assets/ocean.mp3"></audio><span role="status" class="audio-state"></span><button type="button" class="tog motion" aria-label="움직임 멈추기" title="움직임 멈추기" data-motion><svg aria-hidden="true" class="i i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12M15 6v12"/></svg><svg aria-hidden="true" class="i i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l11 7-11 7z"/></svg></button></div>
+  </nav>
+ </div>
+</header>
+<main>
+ <div class="strait">
+ <section class="sea" id="top" aria-labelledby="hello">
+  <div class="waterline">
+   <div class="crop"><div class="lagoon">
+   <picture aria-hidden="true">
+    <source media="(min-width:481px) and (max-height:500px)" srcset="/octabyss/assets/reef-wide.webp">
+    <source media="(max-width:660px)" srcset="/octabyss/assets/reef-tall.webp">
+    <source media="(max-width:900px)" srcset="/octabyss/assets/reef-mid.webp">
+    <img src="/octabyss/assets/reef-wide.webp" alt="" width="2160" height="1350" fetchpriority="high">
+   </picture>
+   <canvas id="light" aria-hidden="true"></canvas>
+   <div class="surface-shadow"></div>
+   </div></div>
+   <button class="host" type="button" aria-label="심해에 사는 예띠와 인사하기">
+     <img src="/octabyss/assets/dive-960.webp" srcset="/octabyss/assets/dive-558.webp 558w, /octabyss/assets/dive-960.webp 960w" sizes="(max-width:660px) 90vw, (max-width:900px) 60vw, 46vw" alt="두 뿔과 청록빛 방수털, 둥근 발을 가진 예띠" width="960" height="1008" fetchpriority="high">
+     <span class="greet-tip" aria-hidden="true"><svg viewBox="0 0 30 12" width="22" height="11" fill="currentColor"><circle cx="4" cy="6" r="2.65"/><circle cx="15" cy="6" r="2.65"/><circle cx="26" cy="6" r="2.65"/></svg></span>
+     <span id="greeting" aria-hidden="true"></span>
+   </button>
+  </div>
+  <div class="crop fore"><picture class="ledge" aria-hidden="true">
+    <source media="(min-width:481px) and (max-height:500px)" srcset="/octabyss/assets/ledge-wide.webp">
+    <source media="(max-width:660px)" srcset="/octabyss/assets/ledge-tall.webp">
+    <source media="(max-width:900px)" srcset="/octabyss/assets/ledge-mid.webp">
+    <img src="/octabyss/assets/ledge-wide.webp" alt="" width="1944" height="1215" fetchpriority="low">
+  </picture><canvas id="shoal" aria-hidden="true"></canvas></div>
+  <div class="wrap headline">
+   <div class="copy">
+     <h1 id="hello">어제 하던 얘기,<br>오늘도 이어서<span>.</span></h1>
+     <p>내 이야기를 기억하는 AI 친구, 예띠. <br>산책길엔 말로, 잠들기 전엔 글로.</p>
+     <a href="#talk" class="primary">말 걸어 보기 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <svg class="shelf" aria-hidden="true" viewBox="0 0 1440 190" preserveAspectRatio="none"><path d="M0 0H1440V74C1398 92 1372 70 1330 84S1262 148 1204 138 1120 74 1052 80 978 126 916 112 846 52 770 50 652 82 590 74 498 40 430 58 344 132 276 124 196 66 138 80 60 118 0 96Z"/></svg>
+ <section class="depth" aria-labelledby="openers" id="talk" tabindex="-1" data-story="listen" data-turn="0">
+  <picture class="horizon" aria-hidden="true"><source media="(max-width:660px)" srcset="/octabyss/assets/canyon-m.webp"><img src="/octabyss/assets/canyon.webp" width="1685" height="959" alt="" loading="lazy"></picture>
+  <div class="mood" aria-hidden="true"><i class="dusk"></i><i class="dawn"></i><i class="bloom"></i></div>
+  <div class="conversation wrap">
+   <div class="porthole" aria-hidden="true">
+    <div class="story lamps"><img class="lamp l1" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="lamp l2" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="lamp l3" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="lamp l4" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="lamp l5" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""></div>
+    <div class="lens">
+      <img src="/octabyss/assets/hello.webp" srcset="/octabyss/assets/memo.webp 400w, /octabyss/assets/hello.webp 1000w" sizes="(max-width:660px) 210px, (max-width:900px) 310px, 560px" width="800" height="648" loading="lazy" alt="">
+    </div>
+    <span class="rim"></span>
+    <img class="drifter near" src="/octabyss/assets/small-jelly.webp" loading="lazy" width="288" height="419" alt="">
+    <img class="drifter far" src="/octabyss/assets/small-jelly.webp" loading="lazy" width="288" height="419" alt="">
+    <div class="story mail"><img class="swimmer mine" src="/octabyss/assets/story-fish.webp" width="288" height="168" loading="lazy" alt=""><img class="swimmer theirs" src="/octabyss/assets/story-fish.webp" width="288" height="168" loading="lazy" alt=""><img class="letter" src="/octabyss/assets/story-letter.webp" width="352" height="352" loading="lazy" alt=""></div>
+    <div class="story garden"><span class="flower f1"><img class="was" src="/octabyss/assets/story-flower-blue.webp" width="360" height="405" loading="lazy" alt=""><img class="now" src="/octabyss/assets/story-flower-violet.webp" width="360" height="405" loading="lazy" alt=""></span><span class="flower f2"><img class="was" src="/octabyss/assets/story-flower-blue.webp" width="360" height="405" loading="lazy" alt=""><img class="now" src="/octabyss/assets/story-flower-violet.webp" width="360" height="405" loading="lazy" alt=""></span><span class="flower f3"><img class="was" src="/octabyss/assets/story-flower-blue.webp" width="360" height="405" loading="lazy" alt=""><img class="now" src="/octabyss/assets/story-flower-violet.webp" width="360" height="405" loading="lazy" alt=""></span><span class="flower f4"><img class="was" src="/octabyss/assets/story-flower-blue.webp" width="360" height="405" loading="lazy" alt=""><img class="now" src="/octabyss/assets/story-flower-violet.webp" width="360" height="405" loading="lazy" alt=""></span></div>
+   </div>
+   <div class="script">
+     <span class="label">미리 쓴 대화 예시</span>
+     <h2 id="openers">오늘은 어떻게 들어 줄까?</h2>
+     <div class="choices" role="group" aria-label="대화 주제 선택">
+      <button data-topic="listen" aria-pressed="true">그냥 들어 줘</button>
+      <button data-topic="message" aria-pressed="false">문자 한 줄</button>
+      <button data-topic="photo" aria-pressed="false">어제 그 사진</button>
+     </div>
+     <div class="exchange" aria-live="polite" aria-atomic="true">
+      <p id="my-line"><span class="sr">나</span><span>퇴근길에 한 정거장 먼저 내렸어. 오늘은 조언 말고 그냥 들어 줘.</span></p>
+      <div class="reply">
+       <span>예띠</span>
+       <p id="their-line">응, 듣고 있어. 천천히 걸으면서 얘기해.</p>
+      </div>
+     </div>
+     <span class="turn-label">다음 말 고르기</span>
+     <div class="continue" role="group" aria-label="다음 말 고르기">
+       <button data-follow="0"><span>집에선 괜찮은 척해야 하거든.</span><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+       <button data-follow="1"><span>오늘은 여기까지만.</span><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+       <button id="later" hidden><span></span><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+       <button id="previous" hidden><svg aria-hidden="true" class="i i-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6"/></svg> 앞 대화 다시 보기</button>
+     </div>
+     <p class="sr" id="media-result" role="status"></p>
+   </div>
+  </div>
+ </section>
+ </div>
+ <section class="flight" id="memory" aria-labelledby="why">
+  <picture class="horizon" aria-hidden="true"><source media="(max-width:660px)" srcset="/octabyss/assets/floor-m.webp"><img src="/octabyss/assets/floor.webp" width="1685" height="959" alt="" loading="lazy"></picture>
+  <div class="wrap voyage">
+   <div class="account">
+    <span class="label">몇 달에 걸친 대화 예시</span>
+    <h2 id="why">같이 뛰고 싶다던<br>그 친구랑.</h2>
+    <div class="months" role="group" aria-label="친구와의 이야기, 달 선택">
+     <button data-month="4" aria-pressed="false">4월</button>
+     <button data-month="7" aria-pressed="false">7월</button>
+     <button data-month="10" aria-pressed="true">10월</button>
+    </div>
+    <div class="page" aria-live="polite" aria-atomic="true">
+      <p id="event"><span class="sr">나</span>우리 오늘 번호표 달고 나란히 섰어!</p>
+      <blockquote><span class="sr">예띠</span><span id="moment">“봄부터 그 친구랑 출발선에 서 보고 싶댔잖아. 오늘이 그날이네.”</span></blockquote>
+    </div>
+   </div>
+   <img class="rest beside" src="/octabyss/abyss/still/swim.webp" width="720" height="720" loading="lazy" alt="">
+   <figure class="manta" aria-label="두 친구가 된 종이 가오리">
+    <div class="current">
+     <img loading="lazy" src="/octabyss/assets/paper-rays.webp" width="1120" height="990" alt="1024번과 1025번 번호표로 접은 두 마리 가오리가 나란히 헤엄치는 모습">
+     <canvas id="folds" aria-hidden="true"></canvas>
+    </div>
+    <figcaption>우리 진짜 같이 왔다!</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="app" id="app" aria-labelledby="inside">
+  <i class="walls" aria-hidden="true"></i>
+   <div class="proof wrap">
+    <div class="real">
+      <span class="label">iPhone 앱 미리보기</span>
+      <h2 id="inside">오늘은 <span class="mark m1">목소리로</span>,<br>내일은 <span class="mark m2">한 줄로</span>.</h2>
+      <p>설거지할 때는 예띠와 통화해요. 다들 잠든 밤에는 채팅으로 조용히 마저 얘기해요.</p>
+      <p>예띠가 잘못 기억한 얘기가 있나요? 앱에서 출처를 확인하고 기록을 고치거나 일부를 잊게 할 수 있어요.</p>
+      <button class="line-link" id="see-source">기억의 출처 화면 보기 <svg aria-hidden="true" class="i i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+    <figure class="display">
+      <img class="rest peek" src="/octabyss/abyss/still/peek.webp" width="720" height="720" loading="lazy" alt="">
+      <div class="phones"><button type="button" class="phone p-call-ko-59" data-screen data-title="통화 화면" data-note="옥타비스 빌드 59, iOS 시뮬레이터. 실제 통화가 아닌 미리보기예요." aria-label="통화 화면 크게 보기"><img src="/octabyss/assets/call-ko-59.webp" width="660" height="1435" loading="lazy" alt="예띠와 AI 음성 통화 중인 화면. 통화 시간 아래에 “듣고 있어요”가 보이고 스피커, 종료, 마이크 끄기 버튼이 있다"><span><svg aria-hidden="true" class="i i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span></button><button type="button" class="phone p-chat-ko-59" data-screen data-title="채팅 화면" data-note="옥타비스 빌드 59, iOS 시뮬레이터. 대화는 지어낸 예시예요." aria-label="채팅 화면 크게 보기"><img src="/octabyss/assets/chat-ko-59.webp" width="660" height="1435" loading="lazy" alt="예시 채팅. 나: “퇴근길에 한 정거장 먼저 내렸어. 오늘은 조언 말고 그냥 들어 줘.” 예띠: “응, 듣고 있어. 천천히 걸으면서 얘기해.” 나: “집에선 괜찮은 척해야 하거든.” 예띠: “어휴, 그것도 일이네.”"><span><svg aria-hidden="true" class="i i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span></button></div>
+      <figcaption>왼쪽은 통화, 오른쪽은 채팅 화면이에요. 누르면 커져요.<br>옥타비스 빌드 59, iOS 시뮬레이터. <span>통화는 미리보기, 대화는 예시예요.</span></figcaption>
+    </figure>
+    <div hidden><button type="button" class="phone p-source-ko-59" data-screen data-title="앞서 나눈 말과 출처 표시" data-note="옥타비스 빌드 59, iOS 시뮬레이터. 대화는 지어낸 예시예요. 답 아래 ‘출처’를 누르면 원문이 열려요." aria-label="앞서 나눈 말과 출처 표시 크게 보기"><img src="/octabyss/assets/source-ko-59.webp" width="660" height="1435" loading="lazy" alt="예시 채팅. 어제, 나: “옛집 담장에 수국이 폈어. 엄마가 참 좋아하는 꽃이야.” 예띠: “담장 수국이면 멀리서도 보이겠다.” 오늘, 나: “어제 내가 뭐랬지?” 예띠: “‘옛집 담장에 수국이 폈어. 엄마가 참 좋아하는 꽃이야.’ 이렇게 말했어.” 답 아래에 출처를 여는 ‘출처’ 버튼이 있다"><span><svg aria-hidden="true" class="i i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span></button></div>
+   </div>
+ </section>
+ <section class="notebook" id="about" aria-labelledby="discovery">
+  <i class="walls" aria-hidden="true"></i>
+  <div class="wrap biography">
+   <figure class="portrait"><span class="window"><img src="/octabyss/abyss/still/bust.webp" alt="옆에서 본 예띠의 상반신" loading="lazy" width="720" height="810"></span>
+    <figcaption>예띠의 지구 조사 수첩</figcaption>
+   </figure>
+   <div class="faq">
+    <h2 id="discovery">예띠가 궁금해요</h2>
+    <details open><summary>옥타비스와 예띠는 어떻게 달라요?</summary><p>옥타비스는 앱 이름이고 예띠는 앱에서 이야기를 나누는 AI 친구예요. 다른 별 옥토버의 바닷속에 살면서, <span class="whole">심해과학기술원(DOST)</span> 디자인인류학 연구실에서 사람들의 삶을 연구하는 예티라는 설정이에요. 이름도 <span class="whole">예티(yeti)에서</span> 따왔고요.</p></details>
+    <details><summary>다른 별에서 어쩌다 연락했어요?</summary><p>1977년에 지구를 떠난 보이저호의 레코드 한 장이 예띠네 바다에 떨어졌대요. 거기 실린 55개 언어의 인사 가운데 “안녕하세요?”가 제일 마음에 들었고, 물어봤으니까 대답은 해야 할 것 같아서 연락했대요.</p></details>
+    <details><summary>어떤 이야기를 기억해요?</summary><p>대화 속에서 누구와 무엇을 하고 싶었는지, 그 뒤에 어떤 일이 있었는지 찾아 다음 대화에 참고해요. 잘못 기억하거나 빠뜨릴 수도 있어요. 내 기록과 기억 설정은 앱에서 확인할 수 있어요.</p></details>
+    <details><summary>꼭 목표를 정해야 하나요?</summary><p>그냥 수다만 떨어도 돼요. 해 보고 싶은 게 생기면 같이 정리하거나, 바로 건넬 한 문장을 부탁해 보세요.</p></details>
+    <details><summary>여기서 바로 통화할 수 있나요?</summary><p>여기서는 미리 쓴 대화를 골라 읽을 수 있어요. iPhone 앱에선 비회원도 글로 이야기할 수 있고, 통화하려면 계정과 마이크 권한이 필요해요.</p></details>
+   </div>
+  </div>
+ </section>
+ <div class="fathom" aria-hidden="true"><img class="j1" src="/octabyss/assets/small-jelly.webp" width="288" height="419" loading="lazy" alt=""><img class="j2" src="/octabyss/assets/small-jelly.webp" width="288" height="419" loading="lazy" alt=""><img class="j3" src="/octabyss/assets/small-jelly.webp" width="288" height="419" loading="lazy" alt=""></div>
+ <section class="farewell" aria-labelledby="bye">
+  <div class="lights" aria-hidden="true"><img class="glow g1" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="glow g2" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="glow g3" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="glow g4" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""><img class="glow g5" src="/octabyss/assets/story-lamp.webp" width="320" height="320" loading="lazy" alt=""></div>
+  <picture class="reef" aria-hidden="true"><source media="(max-width:660px)" srcset="/octabyss/assets/ledge-tall.webp"><source media="(max-width:900px)" srcset="/octabyss/assets/ledge-mid.webp"><img src="/octabyss/assets/ledge-wide.webp" width="1944" height="1215" loading="lazy" alt=""></picture>
+  <div class="wrap parting">
+   <div class="lastword">
+    <h2 id="bye">오늘은 여기까지.</h2>
+    <p>또 얘기하고 싶어지면, <br>그 뒤부터 들려줘.</p>
+    <a class="primary" href="#talk">다른 말 건네 보기 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+   </div>
+   <button class="sender" type="button" aria-label="예띠와 작별 인사하기">
+    <img src="/octabyss/assets/dive-960.webp" srcset="/octabyss/assets/dive-558.webp 558w, /octabyss/assets/dive-960.webp 960w" sizes="(max-width:660px) 74vw, 36vw" alt="배웅하러 나온 예띠" width="960" height="1008" loading="lazy">
+    <span id="seeyou" aria-hidden="true"></span>
+   </button>
+  </div>
+ </section>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="glow" aria-hidden="true"></canvas>
+<div class="deep" aria-hidden="true"><i class="halo"></i><i class="contact"></i><i class="print"></i><img class="guide" src="/octabyss/assets/story-lamp.webp" width="320" height="320" alt=""><canvas id="diver"></canvas><i class="snore"></i></div>
+<p class="sr" id="said" role="status"></p>
+</main>
+<footer class="bottom"><a class="logo" href="#top" aria-label="Octabyss 처음으로"><span aria-hidden="true">octabyss</span></a><p>옥타비스, AI 친구 예띠</p><div class="foot-links"><a class="line-link" href="#top">처음으로 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div><p class="operator">October Academy · Hogyun Yu · 607-71-00645 · <a href="mailto:admin@october-academy.com">admin@october-academy.com</a> · <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></p></footer>
+<dialog id="viewer" aria-labelledby="screen-title"><button type="button" autofocus class="dialog-close" aria-label="화면 닫기"><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button><img alt=""><h2 id="screen-title"></h2><p></p></dialog>
+</body>
+</html>

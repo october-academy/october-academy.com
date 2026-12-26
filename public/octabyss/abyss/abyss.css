@@ -1,0 +1,144 @@
+/* 첫 페이지, 잠수. /octabyss/dive/dive.css 위에 덮어쓴다. 물은 한 방향으로만 깊어지고, 종이는 배경이 아니라
+   물속에 떠 있는 물건으로만 남는다. */
+:root{--rock:#041630;--w1:#0c4468;--w2:#0b2f58;--w3:#141f4c;--w4:#0e1438;--w5:#090d28;--w6:#050a1c;--w7:#040d1c}
+body{position:relative;background:var(--w6)}
+/* 옥토버 층이 배경과 글 사이에 끼어야 해서, 구역이 따로 쌓임 맥락을 만들지 않게 한다. */
+.strait{isolation:auto;overflow:visible}
+.strait .sea{isolation:auto;z-index:auto}
+.headline{z-index:5}
+.sea:after{background:linear-gradient(to top,var(--rock) 0%,transparent 9%)}
+.conversation,.voyage,.proof,.biography{z-index:2}
+
+.deep{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none;visibility:hidden}
+.diving .deep{visibility:visible}
+.deep.front{z-index:4}
+.deep>*{position:absolute;left:0;top:0;max-width:none}
+#diver{will-change:transform}
+.guide{height:auto;transform-origin:50% 50%;filter:saturate(1.05)}
+.halo{border-radius:50%;background:radial-gradient(closest-side,#3f8fc04d,#2d64a826 48%,transparent);opacity:0}
+.contact{height:34px;border-radius:50%;background:radial-gradient(closest-side,#010812d9,#010812a0 45%,transparent);opacity:0}
+/* 사진의 바탕. 가장 깊은 구역에서 이 한 장만 밝다. 땅에서 찍은 사진이라 물빛이 아니다. */
+.print{background:linear-gradient(165deg,#edf5f3,#d5e5e5)}
+.diving .l1,.diving .g3{visibility:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+[data-still] :is(#snow,#glow){display:none}
+/* 졸 때 코끝에 맺히는 물방울 */
+.snore{border-radius:50%;margin:-1px 0 0;transform-origin:0 100%;translate:0 -100%;opacity:0;background:radial-gradient(circle at 34% 28%,#fff 0 7%,#e9fdffb0 13%,#8fe3f58c 48%,#3fb4d9b8 86%,#eafcff 97%);box-shadow:0 0 0 1px #ffffff9e,0 2px 9px #06263a59}
+
+/* 한 마리만 있다. 실시간 몸이 서면 구역마다 놓인 정지 그림은 물러난다. */
+.diving .host>img,.diving .sender>img,.diving .lens>img,.diving .window>img{opacity:0}
+.diving .rest{display:none}
+.host{z-index:1}
+/* 옥토버가 바위를 떠나면 그 자리의 말풍선과 누르는 자리도 물러난다. 바닥에서는 내려선 뒤에만 누를 수 있다. */
+.diving.adrift .greet-tip,.diving.adrift #greeting,.diving .farewell:not(.lit) #seeyou{opacity:0}
+.diving.adrift .host,.diving .farewell:not(.lit) .sender{pointer-events:none}
+/* 손가락으로 옆으로 쓰다듬어도 되고, 위아래는 그대로 스크롤이다. 비치지 않는 그림이 끌려 나오지 않게 한다. */
+.diving :is(.host,.sender,.porthole,.voyage,.proof){touch-action:pan-y pinch-zoom}
+.diving :is(.host,.sender){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.diving :is(.host,.sender)>img{pointer-events:none}
+.sender::before{display:none}
+.rest{position:absolute;max-width:none;height:auto;pointer-events:none;translate:-50% -50%}
+.beside{left:89.4%;top:78.5%;width:35%;z-index:-1}
+.peek{left:78%;top:5.2%;width:91%;z-index:-1}
+
+/* 바위 턱. 첫 화면의 바닥이 벼랑이 되고 그 아래로 물이 열린다. 자리를 차지하지 않고 다음 구역 위에 겹친다. */
+.shelf{display:block;position:absolute;left:0;z-index:2;width:100%;height:clamp(64px,8.4vw,128px);margin-top:-1px;fill:var(--rock);pointer-events:none}
+.depth{background:linear-gradient(var(--w1),#0b3a61 42%,var(--w2))}
+.depth .horizon{opacity:.62;-webkit-mask-image:linear-gradient(#0000,#000 26%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 26%,#000 62%,#0000)}
+.lens{background:radial-gradient(ellipse at 68% 22%,#a5f0e624 4%,#3c86b016 48%,#0f214914),#2a6f9a12;box-shadow:0 0 70px #2f86b04d,inset 4px 2px 22px #a9f2fe66,inset 0 0 0 5px #d3ffff14}
+.conversation{padding-bottom:150px}
+
+.flight{background:linear-gradient(var(--w2),#141f4c 62%,var(--w3))}
+.flight::after,.app::after{display:none}
+.flight .horizon{-webkit-mask-image:linear-gradient(#0000,#000 20%,#000 76%,#0000 97%);mask-image:linear-gradient(#0000,#000 20%,#000 76%,#0000 97%)}
+.voyage{min-height:clamp(760px,94svh,1040px);padding-bottom:230px}
+
+/* 앱. 빛이 끊긴 물에서 휴대폰 화면이 광원이 된다. */
+.app,.notebook{--ink:#fffdf6;--focus:#ffc975;color:var(--ink);background-image:none;background-blend-mode:normal}
+.app{background:linear-gradient(var(--w3),var(--w4))}
+.real .label{color:var(--ice)}
+.real p{color:#cad6ea}
+.real button{color:#b7fffb}
+.proof{padding:150px 0 250px}
+.display{position:relative}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 22% 44% at 58% 42%,#d9639a66,#7d4aa533 56%,transparent 80%),radial-gradient(ellipse 22% 42% at 77% 56%,#ffd9e859,#8f7fd02b 58%,transparent 82%)}
+.display figcaption{color:#c6d3e8}
+.phone{box-shadow:0 0 0 2px #8f8a99,0 0 0 3px #15131a,0 0 46px -4px #f1a5c94d,0 26px 44px -8px #02051299}
+
+/* 벼랑. 햇빛은 없고 양옆의 바위만 남아, 내려가는 통로가 보인다. */
+.walls{position:absolute;inset:0;pointer-events:none;background:url(/octabyss/assets/canyon.webp) center/100% 100%;opacity:.5;filter:hue-rotate(28deg) saturate(.75) brightness(.8);-webkit-mask:linear-gradient(90deg,#000 0,#0000 15%,#0000 85%,#000) center/100% 100%,linear-gradient(#0000,#000 22%,#000 78%,#0000) center/100% 100%;-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 0,#0000 15%,#0000 85%,#000),linear-gradient(#0000,#000 22%,#000 78%,#0000);mask-composite:intersect}
+.fathom{position:relative;overflow:hidden}
+.fathom img{position:absolute;height:auto;animation:glide 11s ease-in-out infinite alternate}
+.fathom .j1{width:clamp(84px,9vw,138px);right:8%;top:4%;rotate:12deg;opacity:.5}
+.fathom .j2{width:clamp(40px,4.2vw,64px);left:9%;top:34%;rotate:-14deg;opacity:.34;animation-delay:-4s}
+.fathom .j3{width:clamp(28px,2.6vw,40px);left:58%;top:62%;rotate:8deg;opacity:.22;animation-delay:-7s}
+
+/* 질문. 사진 칸은 뚫린 창이다. 종이는 이 사진과 가오리에만 남기고 글은 물 위에 바로 둔다. */
+.notebook{background:linear-gradient(var(--w4),var(--w5))}
+.biography{padding:140px 0 90px;align-items:start;grid-template-columns:35% 58%;gap:7%}
+.portrait{margin:26px 0 0 4%;padding:0;background:none;border:solid #fffdf8;border-width:clamp(17px,1.9vw,27px) clamp(17px,1.9vw,27px) clamp(68px,6.6vw,96px);box-shadow:0 18px 44px -10px #00030fb3,0 0 80px #6fb8d824;display:block}
+.portrait::before{top:calc(-1 * clamp(17px,1.9vw,27px) - 15px);height:34px;z-index:2;background:#b5cacaa8}
+.window{display:block;position:relative;aspect-ratio:480/540;overflow:hidden;box-shadow:inset 0 0 0 1px #0a1a3326,inset 0 2px 14px #03081d40}
+.portrait img{width:100%;height:100%;object-fit:cover;padding:0;background:#e4eff1}
+.portrait figcaption{position:absolute;left:0;right:0;margin:0;top:calc(100% + clamp(16px,1.7vw,26px));color:#182639}
+.faq h2{margin-top:0;font-size:clamp(34px,3.1vw,50px);margin-bottom:22px}
+.faq{--rule:#ffffff30}
+.faq summary{min-height:64px;padding:16px 0}
+.faq details p{color:#c6d3e8;padding-right:4%}
+/* 정지 그림일 때는 창 둘레로 물빛이 새지 않게 종이를 깐다. */
+html:not(.diving) .portrait{background:#fffdf8}
+/* 안에 있는 동안 사진은 가만히 있다가, 빠져나가면 한 번 흔들린다. */
+.diving .portrait{animation:none}
+.diving .portrait.left{animation:swung 1.9s ease-out both}
+@keyframes swung{0%{transform:none}16%{transform:rotate(1.2deg)}38%{transform:rotate(-.9deg)}60%{transform:rotate(.5deg)}80%{transform:rotate(-.25deg)}100%{transform:none}}
+
+/* 물결 띠 대신, 아무 글도 없는 가장 긴 잠수. */
+.fathom{height:clamp(420px,110svh,1080px);background:linear-gradient(var(--w5),var(--w6))}
+
+/* 바닥. 두 발이 닿기 전에는 캄캄하고, 닿으면 안쪽부터 불이 켜진다. */
+.farewell{background:linear-gradient(var(--w6),var(--w7));margin-top:0}
+.farewell::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 60% at 70% 72%,#1f8fa36b,#1b5d8a2e 55%,transparent 82%);opacity:0;transition:opacity 1.8s ease}
+.farewell.lit::before{opacity:1}
+.farewell::after{background:linear-gradient(#0d3346,#08213a 34px,#030914 92px)}
+.farewell .reef{filter:brightness(.34) saturate(.6);transition:filter 1.6s ease .25s}
+.farewell.lit .reef{filter:brightness(1.25) saturate(1.1)}
+html:not([data-still]) .farewell:not(.lit) .glow{opacity:.05}
+.bottom{background:linear-gradient(#051a2d,#030914 46px)}
+.sender img{position:relative}
+
+
+@media(max-width:900px){.biography{grid-template-columns:36% 58%;gap:6%}}
+@media(max-width:660px){
+ .conversation{padding-bottom:104px;padding-top:64px}
+ .porthole{width:clamp(150px,22.5svh,206px)}
+ .voyage{min-height:0;padding-bottom:120px}
+ .proof{padding:96px 0 110px;gap:96px}
+ .app::before{background:radial-gradient(ellipse 60% 30% at 34% 70%,#d9639a59,#7d4aa52e 56%,transparent 80%),radial-gradient(ellipse 60% 30% at 74% 76%,#ffd9e84d,#8f7fd026 58%,transparent 82%)}
+ .biography{padding:96px 0 40px;align-items:stretch}
+ .portrait{width:min(70%,268px);margin:0 auto 40px}
+ .beside{left:90%;top:60.9%;width:48%}
+ .peek{left:78%;top:4.6%;width:70%}
+ .parting{padding-top:132px}
+ .g1{--x:0%;--y:10%}.g2{--x:15%;--y:3.5%}.g3{--x:41%;--y:0%}.g4{--x:65%;--y:2%}.g5{--x:82%;--y:8.5%}
+ .fathom{height:80svh}
+ .farewell::before{background:radial-gradient(ellipse 90% 46% at 50% 76%,#1f8fa36b,#1b5d8a2e 55%,transparent 82%)}
+}
+/* 낮은 화면: 바닥글까지 내려도 작별 제목이 위 막대에 가리지 않는다. 눕힌 폰에서는 뛰어내리는 길에서 본문을 비킨다. */
+@media(min-width:661px) and (max-height:700px){.parting{height:calc(100svh - 176px)}}
+@media(min-width:481px) and (max-height:500px){.copy p br{display:inline}.parting{height:calc(100svh - 168px)}.lastword{top:52%}.sender{width:52svh;bottom:16px}}
+@media(max-width:660px) and (min-height:501px){.sender{width:min(76vw,340px,max(150px,calc((100svh - 407px)*.95)))}}
+@media(max-height:500px){#viewer img{max-height:none;width:min(100%,300px)}#viewer .dialog-close{position:sticky;top:0;float:right;margin:-12px -8px -32px 0}}
+@media(max-width:339px){.months{width:212px}}
+/* Safari의 비치는 아래 막대에 다음 글이 겹치지 않게 공개판이 띄워 둔 자리. 바깥 여백이면 벼랑 아래가 끊기므로 안쪽 여백으로 바꾼다. */
+@media(max-width:660px){#talk{margin-top:0;padding-top:min(72px,2 * (100lvh - 100svh))}}
+/* 다시 온 사람에게 하는 긴 인사는 두 줄로 접어 제목을 덮지 않는다. */
+@media(min-width:901px) and (max-width:1279px),(min-width:481px) and (max-height:500px){
+ #greeting{min-width:auto;width:max-content;max-width:10.4em;height:auto;min-height:42px;padding:8px 16px;line-height:1.3;white-space:normal;word-break:keep-all;text-wrap:balance;text-align:center;border-radius:24px}
+}
+@media(min-width:481px) and (max-height:500px){
+ #greeting{left:auto;right:72%;top:7%;min-height:35px;padding:6px 13px}
+ #seeyou{left:auto;right:84%;top:34%;height:36px;padding-inline:14px;font-size:14px}
+}
+/* 아주 낮은 화면에서도 작별 단추가 잘리지 않는다. */
+@media(min-width:481px) and (max-height:360px){.parting{height:152px}.lastword p br{display:none}.lastword h2{margin:0 0 4px}.lastword p{margin:0 0 9px}.lastword .primary{min-height:40px}}

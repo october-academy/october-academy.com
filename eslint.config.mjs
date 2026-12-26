@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // static files served as-is (Octabyss landing under /octabyss)
+    "public/**",
   ]),
 ]);
 
